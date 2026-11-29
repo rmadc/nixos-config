@@ -9,3 +9,7 @@ services:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
+  # Exporter: publishes Linux system metrics on port 9100.
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
