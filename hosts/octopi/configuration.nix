@@ -122,7 +122,9 @@
 
   # 9443: Portainer web UI (containers/portainer/compose.yaml).
   # 7800: DockGraph web UI (containers/dockgraph/compose.yaml).
-  networking.firewall.allowedTCPPorts = [ 80 443 2222 9443 7800 ];
+  # NEXUS HOME dashboard and native audio clock.
+  networking.firewall.allowedTCPPorts = [ 80 443 2222 9443 7800 32127 ];
+  networking.firewall.allowedUDPPorts = [ 48790 ];
 
 
   # Host and systemd metrics for Prometheus (containers/prometheus).
