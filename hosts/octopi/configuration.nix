@@ -37,9 +37,6 @@
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
-
-  
-
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
@@ -126,6 +123,19 @@
   # 9443: Portainer web UI (containers/portainer/compose.yaml).
   # 7800: DockGraph web UI (containers/dockgraph/compose.yaml).
   networking.firewall.allowedTCPPorts = [ 80 443 2222 9443 7800 ];
+
+
+  # Host and systemd metrics for Prometheus (containers/prometheus).
+  services.prometheus.exporters.node = {
+    enable = true;
+    port = 9100;
+    enabledCollectors = [ "systemd" ];
+  };
+
+  # Accept port 9100 only from INTELi7.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p tcp -s 192.168.1.37 --dport 9100 -j nixos-fw-accept
+  '';
 
   # Static Ethernet address. Any wired interface gets 192.168.1.81/24.
   networking.networkmanager.ensureProfiles.profiles.eth-static = {
