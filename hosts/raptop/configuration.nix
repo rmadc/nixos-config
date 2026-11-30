@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       ./boot.nix
       ../../modules/common.nix
+      ./nexus-speaker.nix
     ];
 
   boot.loader.efi.canTouchEfiVariables = true;
