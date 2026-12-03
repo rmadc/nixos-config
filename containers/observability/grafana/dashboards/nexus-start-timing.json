@@ -1,0 +1,103 @@
+{
+  "uid": "nexus-start-timing",
+  "title": "Nexus start timing",
+  "tags": ["nexus"],
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "templating": {
+    "list": [
+      {
+        "name": "host",
+        "type": "query",
+        "datasource": {"type": "loki", "uid": "loki"},
+        "query": {"label": "host", "stream": "{role=\"adapter\"}", "type": 1},
+        "refresh": 2,
+        "includeAll": true,
+        "multi": true,
+        "allValue": ".+",
+        "current": {"selected": true, "text": "All", "value": "$__all"}
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Track ready after prepare (ms)",
+      "description": "TIMING track-ready, sincePrepareMs: yt-dlp, ffmpeg and prebuffer together.",
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 9, "w": 12, "x": 0, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "ms"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max_over_time({role=\"adapter\", host=~\"$host\"} |= \"TIMING\" | regexp \"TIMING (?P<payload>\\\\{.*\\\\})\" | line_format \"{{.payload}}\" | json | event=\"track-ready\" | unwrap sincePrepareMs [1m]) by (host)",
+          "legendFormat": "{{host}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Command time (ms)",
+      "description": "TIMING cmd-done, ms by action: how long a command took from receipt to answer.",
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 9, "w": 12, "x": 12, "y": 0},
+      "fieldConfig": {"defaults": {"unit": "ms"}, "overrides": []},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max_over_time({role=\"adapter\", host=~\"$host\"} |= \"TIMING\" | regexp \"TIMING (?P<payload>\\\\{.*\\\\})\" | line_format \"{{.payload}}\" | json | event=\"cmd-done\" | action=~\"prepare|startAt\" | unwrap ms [1m]) by (host, action)",
+          "legendFormat": "{{host}} {{action}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Where songs came from",
+      "description": "TIMING source: store or YouTube, per speaker, in the selected time range.",
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 7, "w": 8, "x": 0, "y": 9},
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "instant",
+          "expr": "sum by (host, from) (count_over_time({role=\"adapter\", host=~\"$host\"} |= \"TIMING\" | regexp \"TIMING (?P<payload>\\\\{.*\\\\})\" | line_format \"{{.payload}}\" | json | event=\"source\" [$__range]))",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "logs",
+      "title": "TIMING lines",
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 7, "w": 16, "x": 8, "y": 9},
+      "options": {"showTime": true, "wrapLogMessage": true, "sortOrder": "Descending"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{role=\"adapter\", host=~\"$host\"} |= \"TIMING\""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "logs",
+      "title": "Errors and sync mutes",
+      "datasource": {"type": "loki", "uid": "loki"},
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 16},
+      "options": {"showTime": true, "wrapLogMessage": true, "sortOrder": "Descending"},
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{role=~\"renderer-errors|incidents\", host=~\"$host\"}"
+        }
+      ]
+    }
+  ]
+}

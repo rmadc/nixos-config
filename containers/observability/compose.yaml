@@ -1,0 +1,66 @@
+# Logs lab on INTELi7 with Docker Desktop: Loki stores logs, Grafana shows them,
+# Alloy reads the Nexus log files on this PC and sends them to Loki.
+name: observability
+
+services:
+  loki:
+    image: grafana/loki:3.7.11
+    command: ["-config.file=/etc/loki/config.yaml"]
+    ports:
+      # Other machines on the LAN push their logs here. No authentication.
+      - "3100:3100"
+    volumes:
+      - ./loki/config.yaml:/etc/loki/config.yaml:ro
+      - loki-data:/loki
+    # The Loki image has no shell, so it has no healthcheck here. It answers
+    # http://localhost:3100/ready about 15 seconds after it starts.
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    ports:
+      - "3000:3000"
+    environment:
+      # Set the password in containers/observability/.env, which Git ignores.
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in containers/observability/.env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      # Every Nexus log is in UTC, so the dashboards show UTC.
+      GF_DATE_FORMATS_DEFAULT_TIMEZONE: utc
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana-dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      loki:
+        condition: service_started
+    restart: unless-stopped
+
+  # Reads the Nexus log files of this PC. The folder is mounted read-only.
+  alloy:
+    image: grafana/alloy:v1.22.0
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/intel.alloy
+    ports:
+      # Alloy's own page, reachable only from this machine.
+      - "127.0.0.1:12345:12345"
+    environment:
+      LOKI_URL: http://loki:3100/loki/api/v1/push
+      LOG_HOST: INTEL
+    volumes:
+      - ./alloy/intel.alloy:/etc/alloy/intel.alloy:ro
+      - ${NEXUS_LOGS_DIR:-C:/Users/Ra/Code/nexus-wasapi-lab/logs}:/nexus-logs:ro
+      - alloy-data:/var/lib/alloy/data
+    depends_on:
+      loki:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  loki-data:
+  grafana-data:
+  alloy-data:
