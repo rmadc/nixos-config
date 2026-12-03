@@ -1,0 +1,14 @@
+# Host and systemd metrics for Prometheus on INTELi7 (containers/prometheus).
+# The metrics page has no authentication, so only INTELi7 may reach it.
+{ ... }:
+{
+  services.prometheus.exporters.node = {
+    enable = true;
+    port = 9100;
+    enabledCollectors = [ "systemd" ];
+  };
+
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -p tcp -s 192.168.1.37 --dport 9100 -j nixos-fw-accept
+  '';
+}

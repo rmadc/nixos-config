@@ -1,0 +1,11 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    # The Prometheus lab (containers/prometheus) publishes 9090 on this PC.
+    url: http://host.docker.internal:9090
+    isDefault: false
+    editable: false
