@@ -79,8 +79,10 @@ LAN. Windows Firewall decides which other machines can reach them.
   runs from `containers/alloy-octopi/` (see below).
 - Grafana alerts (`grafana/provisioning/alerting/log-silence.yaml`) show in Grafana
   when a machine sends no logs: octopi after 1 hour, the speakers after 12
-  hours. They have no contact point, so nothing is sent out. Nothing watches
-  Loki or Grafana themselves.
+  hours. `stack-down.yaml` alerts when Loki, Grafana or Prometheus stop
+  answering the lab Prometheus, or a machine stops answering it. They have no
+  contact point, so nothing is sent out. Grafana cannot alert that Grafana
+  itself is down, and nothing watches INTEL being off.
 
 ## Alloy configs
 
