@@ -1,0 +1,122 @@
+# Alerts for a machine that stops sending logs. absent_over_time returns 1 when
+# Loki holds no line of the host in the window, nothing otherwise.
+# A machine that is switched off on purpose will fire too; that is expected.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: log-silence
+    folder: Nexus
+    interval: 1m
+    rules:
+      - uid: octopi-silent
+        title: octopi sends no logs
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: loki
+            model:
+              expr: 'absent_over_time({host="octopi"}[1h])'
+              queryType: instant
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: OK
+        execErrState: OK
+        for: 5m
+        annotations:
+          summary: "HOME on octopi logs about 100 lines an hour, so an hour of silence means HOME, its Alloy or the network is down."
+        labels:
+          host: octopi
+          severity: warning
+
+      - uid: intel-silent
+        title: INTEL sends no logs
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: loki
+            model:
+              expr: 'absent_over_time({host="INTEL"}[12h])'
+              queryType: instant
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: OK
+        execErrState: OK
+        for: 10m
+        annotations:
+          summary: "INTEL speaker logs are quiet while idle; this only fires after 12 hours."
+        labels:
+          host: INTEL
+          severity: warning
+
+      - uid: thinkpad-silent
+        title: THINKPAD sends no logs
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: loki
+            model:
+              expr: 'absent_over_time({host="THINKPAD"}[12h])'
+              queryType: instant
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: OK
+        execErrState: OK
+        for: 10m
+        annotations:
+          summary: "THINKPAD logs are quiet while idle; this only fires after 12 hours."
+        labels:
+          host: THINKPAD
+          severity: warning
+
+      - uid: raptop-silent
+        title: RAPTOP sends no logs
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: loki
+            model:
+              expr: 'absent_over_time({host="RAPTOP"}[12h])'
+              queryType: instant
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: OK
+        execErrState: OK
+        for: 10m
+        annotations:
+          summary: "RAPTOP logs are quiet while idle; this only fires after 12 hours."
+        labels:
+          host: RAPTOP
+          severity: warning
