@@ -1,15 +1,77 @@
-/* Look of the Nexus Lab start page. */
-body {
-  background: radial-gradient(1200px 600px at 10% -10%, #1e3a5f55, transparent),
-              radial-gradient(900px 500px at 100% 0%, #5b21b655, transparent),
-              #0b1020 !important;
+/* Light, gummy bear look of the Nexus Lab start page: candy colours per group,
+   glossy jelly cards that bounce when touched. */
+:root {
+  --berry: #6b2c52;
 }
-.service-card, .bookmark {
-  border: 1px solid #ffffff14;
-  transition: transform .15s ease, box-shadow .15s ease;
+body {
+  font-family: Nunito, "Varela Round", "Segoe UI Rounded", "Segoe UI", system-ui, sans-serif;
+  color: var(--berry);
+  background:
+    radial-gradient(900px 500px at 0% 0%, #ffd1e6aa, transparent 60%),
+    radial-gradient(800px 500px at 100% 0%, #c9f5e0aa, transparent 60%),
+    radial-gradient(900px 600px at 50% 100%, #d8d0ffaa, transparent 60%),
+    linear-gradient(135deg, #fff1f7, #fff7e8 45%, #effbff) !important;
+  background-attachment: fixed !important;
+}
+
+/* One gummy colour per group (RGB triplet in --g). */
+.services-group:nth-child(1) { --g: 255, 112, 160; --title: #d6336c; }  /* strawberry */
+.services-group:nth-child(2) { --g: 255, 168, 76;  --title: #d9730d; }  /* orange */
+.services-group:nth-child(3) { --g: 96, 214, 142;  --title: #1f9d55; }  /* apple */
+.services-group:nth-child(4) { --g: 146, 128, 255; --title: #6f4bd8; }  /* grape */
+
+.service-group-name {
+  color: var(--title) !important;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-shadow: 0 2px 0 #ffffffcc;
+}
+
+.service-card {
+  position: relative;
+  border-radius: 26px !important;
+  border: 2px solid #ffffffcc;
+  color: var(--berry) !important;
+  background: linear-gradient(160deg, rgba(var(--g), .42), rgba(var(--g), .20)) !important;
+  box-shadow:
+    inset 0 3px 8px #ffffffd9,
+    inset 0 -9px 16px rgba(var(--g), .38),
+    0 10px 22px rgba(var(--g), .32) !important;
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), box-shadow .25s ease;
+}
+/* The shiny highlight of a gummy sweet. */
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 5px; left: 14px; right: 14px;
+  height: 38%;
+  border-radius: 22px 22px 46px 46px;
+  background: linear-gradient(#ffffffa6, #ffffff00);
+  pointer-events: none;
 }
 .service-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px #38bdf833;
+  transform: scale(1.045) rotate(-.5deg);
+  box-shadow:
+    inset 0 3px 8px #fffffff0,
+    inset 0 -9px 16px rgba(var(--g), .45),
+    0 16px 30px rgba(var(--g), .45) !important;
 }
-#information-widgets { letter-spacing: .02em; }
+.service-card:active { transform: scale(.97); }
+
+/* Top bar widgets and bookmarks as soft candy pills. */
+#information-widgets > div, #information-widgets .information-widget-resource,
+.bookmark, .bookmark > div {
+  border-radius: 22px !important;
+}
+#information-widgets > div {
+  background: linear-gradient(160deg, #ffffffcc, #ffe3f0aa) !important;
+  border: 2px solid #ffffffcc;
+  box-shadow: inset 0 3px 8px #ffffffd9, 0 8px 18px #ff70a026;
+}
+.bookmark {
+  background: #ffffff99 !important;
+  border: 2px solid #ffffffcc;
+  box-shadow: 0 6px 14px #b69cff33;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.bookmark:hover { transform: translateY(-3px) scale(1.04); }

@@ -1,9 +1,9 @@
 title: Nexus Lab
 description: Multiroom audio, logs, metrics and CI on a home network
-theme: dark
-color: slate
+theme: light
+color: pink
 headerStyle: boxedWidgets
-cardBlur: md
+cardBlur: sm
 statusStyle: dot
 hideVersion: true
 fiveColumns: true
