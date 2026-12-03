@@ -78,7 +78,7 @@ LAN. Windows Firewall decides which other machines can reach them.
 - INTELi7, THINKPAD and RAPTOP are collected. The config for octopi is here and
   runs from `containers/alloy-octopi/` (see below).
 - Grafana alerts (`grafana/provisioning/alerting/log-silence.yaml`) show in Grafana
-  when a machine sends no logs: octopi after 15 minutes, the speakers after 12
+  when a machine sends no logs: octopi after 1 hour, the speakers after 12
   hours. They have no contact point, so nothing is sent out. Nothing watches
   Loki or Grafana themselves.
 

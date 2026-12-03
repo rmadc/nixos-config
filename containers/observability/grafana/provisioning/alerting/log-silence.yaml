@@ -17,7 +17,7 @@ groups:
             relativeTimeRange: {from: 600, to: 0}
             datasourceUid: loki
             model:
-              expr: 'absent_over_time({host="octopi"}[15m])'
+              expr: 'absent_over_time({host="octopi"}[1h])'
               queryType: instant
               refId: A
           - refId: B
@@ -32,7 +32,7 @@ groups:
         execErrState: OK
         for: 5m
         annotations:
-          summary: "HOME on octopi writes a log line at least every few seconds, so 15 minutes of silence means HOME, its Alloy or the network is down."
+          summary: "HOME on octopi logs about 100 lines an hour, so an hour of silence means HOME, its Alloy or the network is down."
         labels:
           host: octopi
           severity: warning
