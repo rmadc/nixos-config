@@ -31,3 +31,7 @@ layout:
     style: row
     columns: 4
     icon: mdi-hammer-wrench
+  Code:
+    style: row
+    columns: 2
+    icon: si-github

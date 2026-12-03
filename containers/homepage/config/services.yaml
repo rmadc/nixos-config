@@ -7,6 +7,26 @@
           href: http://192.168.1.81:32127/
           description: Orchestrator on octopi
           siteMonitor: http://192.168.1.81:32127/
+          widget:
+            type: customapi
+            url: http://192.168.1.81:32127/api/state
+            refreshInterval: 5000
+            mappings:
+              - field: playback.paused
+                label: State
+                format: text
+                remap:
+                  - value: true
+                    to: Paused
+                  - value: false
+                    to: Playing
+              - field: playback.volume.level
+                label: Volume
+                format: number
+                suffix: ' %'
+              - field: phoneCount
+                label: Phones
+                format: number
       - Log volume:
           icon: mdi-text-box-search-outline
           href: http://localhost:3000/d/nexus-log-health
@@ -45,6 +65,47 @@
             mappings:
               - field: data.result.0.value.1
                 label: Error lines
+                format: number
+      - Group health:
+          icon: mdi-heart-pulse
+          href: http://192.168.1.81:32127/
+          description: Sync of the speaker group
+          widget:
+            type: customapi
+            url: http://192.168.1.81:32127/api/state
+            refreshInterval: 5000
+            mappings:
+              - field: groupHealth.ok
+                label: Status
+                format: text
+                remap:
+                  - value: true
+                    to: OK
+                  - value: false
+                    to: Problem
+              - field: groupHealth.phase
+                label: Phase
+                format: text
+              - field: syncMonitor.reference
+                label: Reference
+                format: text
+      - Speaker volume:
+          icon: mdi-volume-high
+          href: http://192.168.1.81:32127/
+          description: Level per speaker
+          widget:
+            type: customapi
+            url: http://192.168.1.81:32127/api/state
+            refreshInterval: 5000
+            mappings:
+              - field: volumes.INTEL
+                label: INTEL
+                format: number
+              - field: volumes.THINKPAD
+                label: THINKPAD
+                format: number
+              - field: volumes.RAPTOP
+                label: RAPTOP
                 format: number
 
 - Machines:
@@ -267,3 +328,41 @@
           description: Containers running here
           server: local
           container: observability-grafana-1
+
+- Code:
+      - nexus-audio:
+          icon: si-github
+          href: https://github.com/rmadc/nexus-audio
+          description: Playback, HOME, clients
+          widget:
+            type: customapi
+            url: https://api.github.com/repos/rmadc/nexus-audio
+            refreshInterval: 300000
+            headers:
+              User-Agent: homepage
+              Accept: application/vnd.github+json
+            mappings:
+              - field: open_issues_count
+                label: Open PRs and issues
+                format: number
+              - field: pushed_at
+                label: Last push
+                format: relativeDate
+      - nixos-config:
+          icon: si-nixos
+          href: https://github.com/rmadc/nixos-config
+          description: Machines, containers, observability
+          widget:
+            type: customapi
+            url: https://api.github.com/repos/rmadc/nixos-config
+            refreshInterval: 300000
+            headers:
+              User-Agent: homepage
+              Accept: application/vnd.github+json
+            mappings:
+              - field: open_issues_count
+                label: Open PRs and issues
+                format: number
+              - field: pushed_at
+                label: Last push
+                format: relativeDate

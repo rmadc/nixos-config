@@ -25,6 +25,12 @@ docker compose up -d
   dashes until `windows_exporter` is installed on it.
 - **Log cards**: lines in the last hour, error lines and the song start SLI
   from Loki, with links to the Grafana dashboards.
+- **HOME cards**: state, volume, connected phones, group health, sync reference
+  and per-speaker volume from HOME's `/api/state` on octopi. The pairing code in
+  that response is not mapped to any widget, so it is never shown.
+- **Code cards**: open pull requests and issues and the last push of the two
+  repositories, from the public GitHub API without a token (60 requests an hour,
+  refreshed every 5 minutes).
 - **Service cards**: a status dot from a site monitor or ping.
   Prometheus, Loki and Grafana are reached through `host.docker.internal`,
   because they run as other Compose projects on this PC.
