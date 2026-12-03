@@ -43,13 +43,14 @@ for 15.
 
 Caddy signs the certificates with its own authority, because a public authority
 cannot issue them for private addresses. Until a device trusts the root
-certificate, its browser warns. Export it once:
+certificate, its browser warns. The public certificate is in this folder as
+`caddy-root.crt` (SHA-256 5F:64:81:EB:85:07:00:3A:7D:2A:4C:9D:67:59:76:90:83:2F:00:5C:3C:48:6C:29:4A:53:5E:51:12:D7:95:54,
+valid until 2036). The private key never leaves the volume. If the volume is
+lost, Caddy makes a new authority: export it again with
+`docker cp gateway-caddy-1:/data/caddy/pki/authorities/local/root.crt containers/gateway/caddy-root.crt`,
+commit it and trust it on every device.
 
-```powershell
-docker cp gateway-caddy-1:/data/caddy/pki/authorities/local/root.crt .
-```
-
-On Windows, as administrator: `certutil -addstore -f Root root.crt`. On a phone,
+On Windows, as administrator: `certutil -addstore -f Root caddy-root.crt`. On a phone,
 install the file as a CA certificate. The root is made for this Caddy and lives in
 the `caddy-data` volume, so keep it with the backups.
 

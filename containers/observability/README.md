@@ -87,7 +87,9 @@ LAN. Windows Firewall decides which other machines can reach them.
 ## Backup
 
 `backup.ps1` writes `loki-data-<UTC time>.tar.gz` and
-`grafana-data-<UTC time>.tar.gz` to `~\Backups\observability` (or `-Destination`)
+`grafana-data-<UTC time>.tar.gz` (plus `caddy-data-` and `authelia-data-` for the
+gateway, which keep the root certificate and its private key, so keep the
+archives private) to `~\Backups\observability` (or `-Destination`)
 and keeps the last 7 of each. Loki is stopped for a few seconds during the copy;
 Alloy on each machine sends the lines it held afterwards. Dashboards and alerts
 come from this repository, so the Grafana archive only holds its own database
