@@ -1,0 +1,33 @@
+# Homepage
+
+One start page for the Nexus lab, on INTELi7 at `http://localhost:3001`
+(`http://192.168.1.37:3001` from the LAN). It has no login, like Grafana and
+Loki here, so keep it to the home network. Everything it shows is in the YAML
+files of `config/`, so changes go through Git like the rest.
+
+```
+docker compose up -d
+```
+
+| File | Contents |
+|---|---|
+| `compose.yaml` | Homepage v2.9.1, port 3001, Docker socket mounted read-only |
+| `config/settings.yaml` | Title, dark theme, layout of the four groups |
+| `config/widgets.yaml` | Top bar: UTC and Madrid clocks, resources of the Docker VM, search |
+| `config/services.yaml` | The cards |
+| `config/bookmarks.yaml` | Links to the repositories and docs |
+| `config/custom.css` | Background and card hover effect |
+
+## What the cards read
+
+- **Machine cards** (octopi, RAPTOP, THINKPAD, INTEL): CPU, memory, disk and
+  uptime from Prometheus (`containers/prometheus`), plus a ping. INTEL shows
+  dashes until `windows_exporter` is installed on it.
+- **Log cards**: lines in the last hour, error lines and the song start SLI
+  from Loki, with links to the Grafana dashboards.
+- **Service cards**: a status dot from a site monitor or ping.
+  Prometheus, Loki and Grafana are reached through `host.docker.internal`,
+  because they run as other Compose projects on this PC.
+- **Jenkins and Docker cards**: container state from the Docker socket.
+
+Homepage only shows status. It cannot start or stop anything.

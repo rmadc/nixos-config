@@ -1,0 +1,20 @@
+# Homepage: one start page for the Nexus lab on INTELi7. All its settings are
+# the YAML files in ./config. Run it from this folder:
+#   docker compose up -d
+name: homepage
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.9.1
+    ports:
+      - "3001:3000"
+    environment:
+      # Homepage refuses requests whose Host header is not listed here.
+      HOMEPAGE_ALLOWED_HOSTS: localhost:3001,127.0.0.1:3001,192.168.1.37:3001
+      PUID: "1000"
+      PGID: "1000"
+    volumes:
+      - ./config:/app/config
+      # Read-only: shows whether each container runs.
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: unless-stopped

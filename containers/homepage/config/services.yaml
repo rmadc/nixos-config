@@ -1,0 +1,269 @@
+# Cards of the start page. Machine cards read Prometheus, log cards read Loki.
+# host.docker.internal is this PC, where the lab ports are published.
+
+- Nexus Audio:
+      - HOME:
+          icon: mdi-home-sound-out
+          href: http://192.168.1.81:32127/
+          description: Orchestrator on octopi
+          siteMonitor: http://192.168.1.81:32127/
+      - Log volume:
+          icon: mdi-text-box-search-outline
+          href: http://localhost:3000/d/nexus-log-health
+          description: Adapter and renderer lines, last hour
+          widget:
+            type: customapi
+            url: 'http://host.docker.internal:3100/loki/api/v1/query?query=sum%28count_over_time%28%7Bhost%3D~%22.%2B%22%7D%5B1h%5D%29%29'
+            refreshInterval: 30000
+            method: GET
+            mappings:
+              - field: data.result.0.value.1
+                label: Lines
+                format: number
+      - Song start SLO:
+          icon: mdi-timer-sand
+          href: http://localhost:3000/d/nexus-start-slo
+          description: Starts ready within 3 s, 7 days
+          widget:
+            type: customapi
+            url: 'http://host.docker.internal:3100/loki/api/v1/query?query=100%20%2A%20sum%28count_over_time%28%7Brole%3D%22adapter%22%7D%20%7C%3D%20%22%5C%22action%5C%22%3A%5C%22prepare%5C%22%2C%5C%22ms%5C%22%3A%22%20%7C%20regexp%20%60%22action%22%3A%22prepare%22%2C%22ms%22%3A%28%3FP%3Cms%3E%5Cd%2B%29%60%20%7C%20ms%20%3C%3D%203000%20%5B7d%5D%29%29%20%2F%20sum%28count_over_time%28%7Brole%3D%22adapter%22%7D%20%7C%3D%20%22%5C%22action%5C%22%3A%5C%22prepare%5C%22%2C%5C%22ms%5C%22%3A%22%20%5B7d%5D%29%29'
+            refreshInterval: 30000
+            method: GET
+            mappings:
+              - field: data.result.0.value.1
+                label: SLI %
+                format: number
+      - Errors (1 h):
+          icon: mdi-alert-circle-outline
+          href: http://localhost:3000/d/nexus-log-health
+          description: Error lines in all logs, last hour
+          widget:
+            type: customapi
+            url: 'http://host.docker.internal:3100/loki/api/v1/query?query=sum%28count_over_time%28%7Bhost%3D~%22.%2B%22%7D%20%7C~%20%22%28%3Fi%29error%7Cfail%7Cexception%7Cfatal%22%20%5B1h%5D%29%29%20or%20vector%280%29'
+            refreshInterval: 30000
+            method: GET
+            mappings:
+              - field: data.result.0.value.1
+                label: Error lines
+                format: number
+
+- Machines:
+      - octopi:
+          icon: mdi-raspberry-pi
+          description: Raspberry Pi, HOME and song store
+          ping: 192.168.1.81
+          widget:
+            type: prometheusmetric
+            url: http://host.docker.internal:9090
+            refreshInterval: 15000
+            metrics:
+              - label: CPU
+                query: '100 - avg(rate(node_cpu_seconds_total{host="octopi",mode="idle"}[2m])) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Memory
+                query: '(1 - node_memory_MemAvailable_bytes{host="octopi"} / node_memory_MemTotal_bytes{host="octopi"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Disk
+                query: '(1 - node_filesystem_avail_bytes{host="octopi",mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{host="octopi",mountpoint="/",fstype!="tmpfs"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Uptime
+                query: '(time() - node_boot_time_seconds{host="octopi"}) / 86400'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 1
+                  suffix: ' d'
+      - RAPTOP:
+          icon: si-nixos
+          description: NixOS speaker
+          ping: 192.168.1.43
+          widget:
+            type: prometheusmetric
+            url: http://host.docker.internal:9090
+            refreshInterval: 15000
+            metrics:
+              - label: CPU
+                query: '100 - avg(rate(node_cpu_seconds_total{host="RAPTOP",mode="idle"}[2m])) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Memory
+                query: '(1 - node_memory_MemAvailable_bytes{host="RAPTOP"} / node_memory_MemTotal_bytes{host="RAPTOP"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Disk
+                query: '(1 - node_filesystem_avail_bytes{host="RAPTOP",mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{host="RAPTOP",mountpoint="/",fstype!="tmpfs"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Uptime
+                query: '(time() - node_boot_time_seconds{host="RAPTOP"}) / 86400'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 1
+                  suffix: ' d'
+      - THINKPAD:
+          icon: mdi-laptop-windows
+          description: Windows speaker
+          ping: 192.168.1.38
+          widget:
+            type: prometheusmetric
+            url: http://host.docker.internal:9090
+            refreshInterval: 15000
+            metrics:
+              - label: CPU
+                query: '100 - avg(rate(windows_cpu_time_seconds_total{host="THINKPAD",mode="idle"}[2m])) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Memory
+                query: '(1 - windows_memory_available_bytes{host="THINKPAD"} / windows_memory_physical_total_bytes{host="THINKPAD"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Disk
+                query: '(1 - windows_logical_disk_free_bytes{host="THINKPAD",volume="C:"} / windows_logical_disk_size_bytes{host="THINKPAD",volume="C:"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Uptime
+                query: '(time() - windows_system_boot_time_timestamp{host="THINKPAD"}) / 86400'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 1
+                  suffix: ' d'
+      - INTEL:
+          icon: mdi-desktop-tower
+          description: This PC, speaker and lab host
+          ping: 192.168.1.37
+          widget:
+            type: prometheusmetric
+            url: http://host.docker.internal:9090
+            refreshInterval: 15000
+            metrics:
+              - label: CPU
+                query: '100 - avg(rate(windows_cpu_time_seconds_total{host="INTEL",mode="idle"}[2m])) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Memory
+                query: '(1 - windows_memory_available_bytes{host="INTEL"} / windows_memory_physical_total_bytes{host="INTEL"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Disk
+                query: '(1 - windows_logical_disk_free_bytes{host="INTEL",volume="C:"} / windows_logical_disk_size_bytes{host="INTEL",volume="C:"}) * 100'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 0
+                  suffix: ' %'
+              - label: Uptime
+                query: '(time() - windows_system_boot_time_timestamp{host="INTEL"}) / 86400'
+                format:
+                  type: number
+                  options:
+                    maximumFractionDigits: 1
+                  suffix: ' d'
+
+- Observability:
+      - Grafana:
+          icon: grafana
+          href: http://localhost:3000/
+          description: Dashboards and alerts
+          siteMonitor: http://host.docker.internal:3000/api/health
+          widget:
+            type: customapi
+            url: http://host.docker.internal:3000/api/health
+            mappings:
+              - field: version
+                label: Version
+                format: text
+              - field: database
+                label: Database
+                format: text
+      - Loki:
+          icon: loki
+          href: http://localhost:3100/ready
+          description: Log store, 30 days
+          siteMonitor: http://host.docker.internal:3100/loki/api/v1/labels
+          widget:
+            type: customapi
+            url: 'http://host.docker.internal:3100/loki/api/v1/query?query=count%28count_over_time%28%7Bhost%3D~%22.%2B%22%7D%5B24h%5D%29%29'
+            mappings:
+              - field: data.result.0.value.1
+                label: Streams, 24 h
+                format: number
+      - Prometheus:
+          icon: prometheus
+          href: http://localhost:9090/targets
+          description: Metrics
+          siteMonitor: http://host.docker.internal:9090/-/ready
+          widget:
+            type: prometheusmetric
+            url: http://host.docker.internal:9090
+            refreshInterval: 15000
+            metrics:
+              - label: Targets up
+                query: 'count(up == 1)'
+                format:
+                  type: number
+              - label: Targets down
+                query: 'count(up == 0) or vector(0)'
+                format:
+                  type: number
+      - Alloy:
+          icon: mdi-radar
+          href: http://localhost:12345/
+          description: Log collector on this PC
+          siteMonitor: http://host.docker.internal:12345/-/ready
+
+- Build and tools:
+      - Jenkins:
+          icon: jenkins
+          href: http://localhost:8080/
+          description: Checks every pull request
+          siteMonitor: http://host.docker.internal:8080/login
+          server: local
+          container: jenkins-lab-jenkins-1
+      - Portainer:
+          icon: portainer
+          href: https://192.168.1.81:9443/
+          description: Docker on octopi
+          ping: 192.168.1.81
+      - Docker (this PC):
+          icon: docker
+          description: Containers running here
+          server: local
+          container: observability-grafana-1

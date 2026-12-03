@@ -1,0 +1,17 @@
+- Repositories:
+    - nexus-audio:
+        - abbr: NA
+          href: https://github.com/rmadc/nexus-audio
+    - nixos-config:
+        - abbr: NC
+          href: https://github.com/rmadc/nixos-config
+- Docs:
+    - Grafana Loki:
+        - abbr: LK
+          href: https://grafana.com/docs/loki/latest/
+    - Alloy:
+        - abbr: AL
+          href: https://grafana.com/docs/alloy/latest/
+    - PromQL:
+        - abbr: PQ
+          href: https://prometheus.io/docs/prometheus/latest/querying/basics/
