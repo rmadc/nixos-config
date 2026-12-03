@@ -75,8 +75,8 @@ LAN. Windows Firewall decides which other machines can reach them.
   those machines send them, within the 30 days.
 - The Nexus renderer log is overwritten at each renderer start, so it only holds
   the current run.
-- INTELi7 and THINKPAD are collected. The configs for RAPTOP and octopi are here
-  but nothing runs them yet (see below).
+- INTELi7, THINKPAD and RAPTOP are collected. The config for octopi is here and
+  runs from `containers/alloy-octopi/` (see below).
 - Nothing watches Loki or Grafana. If they are down, nothing sends an alert.
 
 ## Alloy configs
@@ -85,8 +85,8 @@ LAN. Windows Firewall decides which other machines can reach them.
 |---|---|---|---|
 | `alloy/nexus-files.alloy` | Any speaker | The Nexus log files, from `NEXUS_LOGS_DIR`, host label from `LOG_HOST` | Runs on INTELi7 in `compose.yaml`, and on THINKPAD through `install-alloy-windows.ps1` |
 | `alloy/install-alloy-windows.ps1` | A Windows speaker | Installs Alloy v1.22.0 (SHA-256 checked) in `~\alloy` and starts it at logon as the task `Nexus Alloy` | Ran on THINKPAD on 2026-12-03 |
-| `alloy/journal-raptop.alloy` | RAPTOP | The `nexus-adapter.service` journal | Checked with `alloy validate` only |
-| `alloy/docker-octopi.alloy` | octopi | The Docker logs of the `nexus-audio` Compose project | Checked with `alloy validate` only |
+| `alloy/journal-raptop.alloy` | RAPTOP | The `nexus-adapter.service` journal | Runs on RAPTOP through `hosts/raptop/log-shipping.nix` |
+| `alloy/docker-octopi.alloy` | octopi | The Docker logs of the `nexus-audio` Compose project | Runs on octopi through `containers/alloy-octopi/` once deployed |
 
 The Windows install needs one elevated run, to register the Windows Event Log
 source `Alloy` that Alloy writes to when its output is redirected. Copy the

@@ -1,0 +1,33 @@
+# Alloy on octopi: sends the Docker logs of the nexus-audio Compose project
+# (HOME) to Loki on INTELi7. The config is the one in containers/observability.
+# Run it from this folder on octopi:
+#   docker compose up -d
+name: alloy-octopi
+
+services:
+  alloy:
+    image: grafana/alloy:v1.22.0
+    command:
+      - run
+      - /etc/alloy/docker-octopi.alloy
+      - --storage.path=/var/lib/alloy/data
+      - --server.http.listen-addr=127.0.0.1:12345
+      - --disable-reporting
+      # The disk buffer in loki.write is still an experimental Alloy feature.
+      - --stability.level=experimental
+    # Host network so 127.0.0.1:12345 is only reachable on octopi itself.
+    network_mode: host
+    environment:
+      LOG_HOST: octopi
+      LOKI_URL: http://192.168.1.37:3100/loki/api/v1/push
+    volumes:
+      - ../observability/alloy/docker-octopi.alloy:/etc/alloy/docker-octopi.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - alloy-octopi-data:/var/lib/alloy/data
+    # octopi has 1.8 GB of RAM and other workloads.
+    mem_limit: 256m
+    restart: unless-stopped
+
+volumes:
+  alloy-octopi-data:
+    name: alloy-octopi-data
