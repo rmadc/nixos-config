@@ -1,0 +1,20 @@
+# Findings that are accepted for now, each with a reason and an expiry date.
+# After the date, Trivy reports the finding again and the Jenkins scan fails.
+# The OctoPrint image is built on Debian 11. These are fixed in newer Debian
+# packages, but only upstream can rebuild the image. Revisit with its next release.
+vulnerabilities:
+  - id: CVE-2026-33845
+    statement: "octoprint/octoprint 1.11.8 ships libgnutls30 3.7.1-5+deb11u7. Waiting for a new upstream image."
+    expired_at: 2026-12-31
+  - id: CVE-2026-42010
+    statement: "Same package, same image: libgnutls30 in octoprint/octoprint 1.11.8."
+    expired_at: 2026-12-31
+  - id: CVE-2026-40393
+    statement: "libgbm1 in octoprint/octoprint 1.11.8. Not reachable: the image has no display."
+    expired_at: 2026-12-31
+  - id: CVE-2026-56367
+    statement: "imagemagick in octoprint/octoprint 1.11.8. It only opens webcam snapshots from the printer on the LAN."
+    expired_at: 2026-12-31
+  - id: GHSA-6q48-6c7w-9gw2
+    statement: "certifi in octoprint/octoprint 1.11.8. Waiting for a new upstream image."
+    expired_at: 2026-12-31

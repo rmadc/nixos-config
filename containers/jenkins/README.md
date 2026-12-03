@@ -9,6 +9,12 @@ For `main`, it also keeps a package of the Telegram jobs with the build, under
 a hash of the archive. To check unpacked files, run
 `sha256sum -c /path/to/FILES.sha256` from the folder they were unpacked into.
 
+The `Scan images` stage runs Trivy on every pinned image in the Compose files,
+on `main` and on pull requests that change a Compose file. It fails the build on
+a CRITICAL vulnerability that has a fix, unless `.trivyignore.yaml` accepts it
+with a reason and an expiry date. HIGH findings are only reported. The JSON
+reports are kept under **Build Artifacts** as `trivy/*.json`.
+
 After packaging, the `main` build waits up to 10 minutes for approval, then
 simulates a deployment: it verifies the package and unpacks it into a folder in
 the workspace. No host is contacted. While it waits, it occupies the agent's
@@ -18,7 +24,7 @@ letting the time run out, ends the build as aborted.
 | File | Contents |
 | --- | --- |
 | `compose.yaml` | Controller and agent containers |
-| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy) |
+| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy, Trivy) |
 | `Jenkinsfile` | The checks that run |
 | `.env.example` | Template for the untracked `.env` file |
 | [`ruff.toml`](../../ruff.toml) | Python lint rules, in the repository root |

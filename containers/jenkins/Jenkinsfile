@@ -53,6 +53,45 @@ pipeline {
       }
     }
 
+    stage('Scan images') {
+      // Slow (it downloads each image's layers and the vulnerability database),
+      // so only on main and on pull requests that touch a Compose file.
+      when { anyOf { branch 'main'; changeset 'containers/*/compose.yaml' } }
+      steps {
+        sh '''
+          rm -rf trivy && mkdir trivy
+          # Every pinned image of the Compose projects. The local builds
+          # (tag :local) are not in a registry.
+          images=$(git ls-files -z -- 'containers/*/compose.yaml' | xargs -0 cat | sed -n 's/^ *image: *//p' | grep -v ':local$' | sort -u)
+          for image in $images; do
+            name=$(echo "$image" | tr '/:' '__')
+            trivy image --quiet --cache-dir /tmp/trivy-cache --scanners vuln               --severity HIGH,CRITICAL --ignore-unfixed --ignorefile .trivyignore.yaml               --format json --output "trivy/$name.json" "$image"
+          done
+          # Report every image. Only a CRITICAL finding that has a fix and is not
+          # accepted in .trivyignore.yaml fails the build.
+          python3 - <<'PY'
+import glob, json, sys
+critical = 0
+for path in sorted(glob.glob('trivy/*.json')):
+    counts = {}
+    for result in json.load(open(path)).get('Results', []):
+        for v in result.get('Vulnerabilities') or []:
+            counts[v['Severity']] = counts.get(v['Severity'], 0) + 1
+            if v['Severity'] == 'CRITICAL':
+                critical += 1
+                print('CRITICAL', path, v['VulnerabilityID'], v['PkgName'], v['InstalledVersion'], '->', v.get('FixedVersion'))
+    print(f"{path}: {counts or 'clean'}")
+sys.exit(1 if critical else 0)
+PY
+        '''
+      }
+      post {
+        always {
+          archiveArtifacts artifacts: 'trivy/*.json', allowEmptyArchive: true
+        }
+      }
+    }
+
     stage('Package') {
       when { branch 'main' }
       steps {
