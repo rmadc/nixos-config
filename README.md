@@ -138,3 +138,8 @@ after boot via Docker's `unless-stopped` policy.
 - [Telegram jobs, data and secrets](containers/telegram/README.md)
 - [Portainer web UI for Docker](containers/portainer/README.md)
 - [DockGraph topology viewer](containers/dockgraph/README.md)
+
+## Reports and scripts
+
+- [`docs/closure-size-2026-12-03.md`](docs/closure-size-2026-12-03.md): what takes space on raptop and octopi.
+- `scripts/flake-age.ps1`: shows each flake input with its revision and age, from `flake.lock`.
