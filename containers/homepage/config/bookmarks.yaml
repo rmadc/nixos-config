@@ -1,0 +1,33 @@
+- Dashboards:
+    - Song start SLO:
+        - abbr: SL
+          href: http://localhost:3000/d/nexus-start-slo
+    - Log health:
+        - abbr: LH
+          href: http://localhost:3000/d/nexus-log-health
+    - Machine health:
+        - abbr: MH
+          href: http://localhost:3000/d/nexus-machine-health
+    - Start timing:
+        - abbr: ST
+          href: http://localhost:3000/d/nexus-start-timing
+    - Alerts:
+        - abbr: AL
+          href: http://localhost:3000/alerting/list
+- Repositories:
+    - nexus-audio:
+        - abbr: NA
+          href: https://github.com/rmadc/nexus-audio
+    - nixos-config:
+        - abbr: NC
+          href: https://github.com/rmadc/nixos-config
+- Docs:
+    - Grafana Loki:
+        - abbr: LK
+          href: https://grafana.com/docs/loki/latest/
+    - Alloy:
+        - abbr: AL
+          href: https://grafana.com/docs/alloy/latest/
+    - PromQL:
+        - abbr: PQ
+          href: https://prometheus.io/docs/prometheus/latest/querying/basics/
