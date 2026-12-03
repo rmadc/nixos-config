@@ -32,3 +32,12 @@ scrape_configs:
       - targets: ["192.168.1.38:9182"]
         labels:
           host: THINKPAD
+
+  # The log stack on this PC. Prometheus runs in Docker, so it reaches the
+  # published ports through host.docker.internal.
+  - job_name: loki
+    static_configs:
+      - targets: ["host.docker.internal:3100"]
+  - job_name: grafana
+    static_configs:
+      - targets: ["host.docker.internal:3000"]
