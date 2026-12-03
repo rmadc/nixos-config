@@ -1,3 +1,19 @@
+- Dashboards:
+    - Song start SLO:
+        - abbr: SL
+          href: http://localhost:3000/d/nexus-start-slo
+    - Log health:
+        - abbr: LH
+          href: http://localhost:3000/d/nexus-log-health
+    - Machine health:
+        - abbr: MH
+          href: http://localhost:3000/d/nexus-machine-health
+    - Start timing:
+        - abbr: ST
+          href: http://localhost:3000/d/nexus-start-timing
+    - Alerts:
+        - abbr: AL
+          href: http://localhost:3000/alerting/list
 - Repositories:
     - nexus-audio:
         - abbr: NA

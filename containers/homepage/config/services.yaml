@@ -66,6 +66,19 @@
               - field: data.result.0.value.1
                 label: Error lines
                 format: number
+      - Song store:
+          icon: mdi-database-music
+          href: http://localhost:3000/d/nexus-log-health
+          description: Cached songs on octopi
+          siteMonitor: http://192.168.1.81:32130/health
+          widget:
+            type: customapi
+            url: 'http://host.docker.internal:3100/loki/api/v1/query?query=sum%28count_over_time%28%7Brole%3D%22song-store%22%7D%20%7C%3D%20%22cached%22%20%5B30d%5D%29%29'
+            refreshInterval: 60000
+            mappings:
+              - field: data.result.0.value.1
+                label: Cached, 30 d
+                format: number
       - Group health:
           icon: mdi-heart-pulse
           href: http://192.168.1.81:32127/

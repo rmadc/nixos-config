@@ -28,6 +28,8 @@ docker compose up -d
 - **HOME cards**: state, volume, connected phones, group health, sync reference
   and per-speaker volume from HOME's `/api/state` on octopi. The pairing code in
   that response is not mapped to any widget, so it is never shown.
+- **Song store card**: a status dot from the store's `/health` on octopi and the
+  number of songs it cached in 30 days, counted from its log lines in Loki.
 - **Code cards**: open pull requests and issues and the last push of the two
   repositories, from the public GitHub API without a token (60 requests an hour,
   refreshed every 5 minutes).
