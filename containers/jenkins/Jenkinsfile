@@ -20,6 +20,23 @@ pipeline {
           }
         }
 
+        stage('Validate configs') {
+          steps {
+            sh '''
+              # YAML syntax of the Compose files and the Grafana, Loki and
+              # Alloy provisioning. Style rules are relaxed: only errors fail.
+              git ls-files -z -- '*.yaml' '*.yml' | xargs -0 yamllint -d "{extends: relaxed, rules: {line-length: disable}}"
+
+              # The Grafana dashboards must be valid JSON.
+              git ls-files -z -- 'containers/observability/grafana/dashboards/*.json' | xargs -0 -n1 python3 -m json.tool > /dev/null
+
+              # Alloy checks the syntax of each config. It does not run it.
+              # The WAL buffer in loki.write needs the experimental level.
+              git ls-files -z -- 'containers/observability/alloy/*.alloy' | xargs -0 -n1 alloy validate --stability.level=experimental
+            '''
+          }
+        }
+
         stage('Unit tests') {
           steps {
             sh '''
