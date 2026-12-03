@@ -11,6 +11,7 @@
       ./boot.nix
       ../../modules/common.nix
       ./nexus-speaker.nix
+      ./log-shipping.nix
     ];
 
   boot.loader.efi.canTouchEfiVariables = true;
