@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       ./buster-container.nix
       ../../modules/common.nix
+      ../../modules/nixos-metrics.nix
     ];
 
   # Use the extlinux boot loader. (NixOS wants to enable GRUB by default)
