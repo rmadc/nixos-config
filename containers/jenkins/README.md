@@ -18,7 +18,7 @@ letting the time run out, ends the build as aborted.
 | File | Contents |
 | --- | --- |
 | `compose.yaml` | Controller and agent containers |
-| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest) |
+| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy) |
 | `Jenkinsfile` | The checks that run |
 | `.env.example` | Template for the untracked `.env` file |
 | [`ruff.toml`](../../ruff.toml) | Python lint rules, in the repository root |
