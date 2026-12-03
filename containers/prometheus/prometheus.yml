@@ -22,3 +22,13 @@ scrape_configs:
       - targets: ["192.168.1.43:9100"]
         labels:
           host: RAPTOP
+
+  # Windows PCs. windows_exporter listens on port 9182, open only to INTELi7.
+  - job_name: windows
+    static_configs:
+      - targets: ["192.168.1.37:9182"]
+        labels:
+          host: INTEL
+      - targets: ["192.168.1.38:9182"]
+        labels:
+          host: THINKPAD

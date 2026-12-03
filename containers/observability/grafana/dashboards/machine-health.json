@@ -34,7 +34,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "up{job=\"machines\",host=~\"$host\"}",
+          "expr": "up{job=~\"machines|windows\",host=~\"$host\"}",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": true,
@@ -89,7 +89,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "time() - node_boot_time_seconds{job=\"machines\",host=~\"$host\"}",
+          "expr": "(time() - node_boot_time_seconds{job=~\"machines|windows\",host=~\"$host\"}) or (time() - windows_system_boot_time_timestamp{job=~\"machines|windows\",host=~\"$host\"})",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": true,
@@ -131,7 +131,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (host) (node_systemd_unit_state{job=\"machines\",host=~\"$host\",state=\"failed\"})",
+          "expr": "sum by (host) (node_systemd_unit_state{job=~\"machines|windows\",host=~\"$host\",state=\"failed\"})",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": true,
@@ -186,7 +186,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "100 - avg by (host) (rate(node_cpu_seconds_total{job=\"machines\",host=~\"$host\",mode=\"idle\"}[2m])) * 100",
+          "expr": "(100 - avg by (host) (rate(node_cpu_seconds_total{job=~\"machines|windows\",host=~\"$host\",mode=\"idle\"}[2m])) * 100) or (100 - avg by (host) (rate(windows_cpu_time_seconds_total{job=~\"machines|windows\",host=~\"$host\",mode=\"idle\"}[2m])) * 100)",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -225,7 +225,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(1 - node_memory_MemAvailable_bytes{job=\"machines\",host=~\"$host\"} / node_memory_MemTotal_bytes{job=\"machines\",host=~\"$host\"}) * 100",
+          "expr": "((1 - node_memory_MemAvailable_bytes{job=~\"machines|windows\",host=~\"$host\"} / node_memory_MemTotal_bytes{job=~\"machines|windows\",host=~\"$host\"}) * 100) or ((1 - windows_memory_available_bytes{job=~\"machines|windows\",host=~\"$host\"} / windows_memory_physical_total_bytes{job=~\"machines|windows\",host=~\"$host\"}) * 100)",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -264,7 +264,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "(1 - node_filesystem_avail_bytes{job=\"machines\",host=~\"$host\",mountpoint=\"/\",fstype!=\"tmpfs\"} / node_filesystem_size_bytes{job=\"machines\",host=~\"$host\",mountpoint=\"/\",fstype!=\"tmpfs\"}) * 100",
+          "expr": "((1 - node_filesystem_avail_bytes{job=~\"machines|windows\",host=~\"$host\",mountpoint=\"/\",fstype!=\"tmpfs\"} / node_filesystem_size_bytes{job=~\"machines|windows\",host=~\"$host\",mountpoint=\"/\",fstype!=\"tmpfs\"}) * 100) or ((1 - windows_logical_disk_free_bytes{job=~\"machines|windows\",host=~\"$host\",volume=\"C:\"} / windows_logical_disk_size_bytes{job=~\"machines|windows\",host=~\"$host\",volume=\"C:\"}) * 100)",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -303,7 +303,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "node_load1{job=\"machines\",host=~\"$host\"}",
+          "expr": "node_load1{job=~\"machines|windows\",host=~\"$host\"}",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -340,7 +340,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (host) (rate(node_network_receive_bytes_total{job=\"machines\",host=~\"$host\",device!~\"lo|veth.*|docker.*|br-.*\"}[2m]))",
+          "expr": "sum by (host) (rate(node_network_receive_bytes_total{job=~\"machines|windows\",host=~\"$host\",device!~\"lo|veth.*|docker.*|br-.*\"}[2m])) or sum by (host) (rate(windows_net_bytes_received_total{job=~\"machines|windows\",host=~\"$host\"}[2m]))",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -377,7 +377,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "node_hwmon_temp_celsius{job=\"machines\",host=~\"$host\"}",
+          "expr": "node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\"}",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": false,
@@ -405,8 +405,8 @@
           "type": "prometheus",
           "uid": "prometheus"
         },
-        "query": "label_values(up{job=\"machines\"},host)",
-        "definition": "label_values(up{job=\"machines\"},host)",
+        "query": "label_values(up{job=~\"machines|windows\"},host)",
+        "definition": "label_values(up{job=~\"machines|windows\"},host)",
         "includeAll": true,
         "multi": true,
         "allValue": ".+",

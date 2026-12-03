@@ -44,6 +44,15 @@ an always-on server.
 The `node-exporter` service in `compose.yaml` is only a practice target. It does
 not report the real INTELi7 host.
 
+## Windows PCs
+
+`install-windows-exporter.ps1` installs `windows_exporter` (v0.32.2, SHA-256 checked) as a
+service on port 9182, with the collectors cpu, memory, logical_disk, net, os and
+system. Run it as administrator on the PC. A firewall rule lets only INTELi7
+(`192.168.1.37`, and `127.0.0.1` for Prometheus in Docker) reach the port.
+THINKPAD ran it on 2026-12-03. `prometheus.yml` has the job `windows` with INTEL
+and THINKPAD.
+
 ## Concepts
 
 - **Scrape:** Prometheus reads a target's `/metrics` page on a schedule, here
