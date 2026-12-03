@@ -75,7 +75,7 @@ LAN. Windows Firewall decides which other machines can reach them.
   those machines send them, within the 30 days.
 - The Nexus renderer log is overwritten at each renderer start, so it only holds
   the current run.
-- Only INTELi7 is collected so far. The configs for the other machines are here
+- INTELi7 and THINKPAD are collected. The configs for RAPTOP and octopi are here
   but nothing runs them yet (see below).
 - Nothing watches Loki or Grafana. If they are down, nothing sends an alert.
 
@@ -83,9 +83,21 @@ LAN. Windows Firewall decides which other machines can reach them.
 
 | File | For | Reads | State |
 |---|---|---|---|
-| `alloy/nexus-files.alloy` | Any speaker | The Nexus log files, from `NEXUS_LOGS_DIR`, host label from `LOG_HOST` | Runs on INTELi7 in `compose.yaml` |
+| `alloy/nexus-files.alloy` | Any speaker | The Nexus log files, from `NEXUS_LOGS_DIR`, host label from `LOG_HOST` | Runs on INTELi7 in `compose.yaml`, and on THINKPAD through `install-alloy-windows.ps1` |
+| `alloy/install-alloy-windows.ps1` | A Windows speaker | Installs Alloy v1.22.0 (SHA-256 checked) in `~\alloy` and starts it at logon as the task `Nexus Alloy` | Ran on THINKPAD on 2026-12-03 |
 | `alloy/journal-raptop.alloy` | RAPTOP | The `nexus-adapter.service` journal | Checked with `alloy validate` only |
 | `alloy/docker-octopi.alloy` | octopi | The Docker logs of the `nexus-audio` Compose project | Checked with `alloy validate` only |
+
+The Windows install needs one elevated run, to register the Windows Event Log
+source `Alloy` that Alloy writes to when its output is redirected. Copy the
+script and `nexus-files.alloy` to the PC, then run:
+
+```powershell
+pwsh install-alloy-windows.ps1 -LokiUrl http://192.168.1.37:3100/loki/api/v1/push -LogHost THINKPAD
+```
+
+Alloy's own log is `~\alloy\logs\alloy.log`, and its page is
+`http://127.0.0.1:12345` on that PC.
 
 Each file needs `LOKI_URL` (for the others, `http://192.168.1.37:3100/loki/api/v1/push`)
 and `LOG_HOST`. `alloy validate` checks the syntax, not that the run works.
