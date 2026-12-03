@@ -1,9 +1,10 @@
 # Homepage
 
-One start page for the Nexus lab, on INTELi7 at `http://localhost:3001`
-(`http://192.168.1.37:3001` from the LAN). It has no login, like Grafana and
-Loki here, so keep it to the home network. Everything it shows is in the YAML
-files of `config/`, so changes go through Git like the rest.
+One start page for the Nexus lab, on INTELi7. Open `http://localhost:3001` on
+this PC, or `https://home.192-168-1-37.nip.io` from anywhere on the LAN through
+the gateway (`containers/gateway`), which asks for a login. Port 3001 is bound
+to `127.0.0.1`, so the gateway cannot be bypassed. Everything it shows is in the
+YAML files of `config/`, so changes go through Git like the rest.
 
 ```
 docker compose up -d
