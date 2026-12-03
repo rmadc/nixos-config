@@ -84,6 +84,24 @@ LAN. Windows Firewall decides which other machines can reach them.
   contact point, so nothing is sent out. Grafana cannot alert that Grafana
   itself is down, and nothing watches INTEL being off.
 
+## Backup
+
+`backup.ps1` writes `loki-data-<UTC time>.tar.gz` and
+`grafana-data-<UTC time>.tar.gz` to `~\Backups\observability` (or `-Destination`)
+and keeps the last 7 of each. Loki is stopped for a few seconds during the copy;
+Alloy on each machine sends the lines it held afterwards. Dashboards and alerts
+come from this repository, so the Grafana archive only holds its own database
+and settings. Nothing runs the script on a schedule yet. Keep the archives on
+another disk than Docker's.
+
+To restore, stop the stack, then unpack an archive into its volume:
+
+```powershell
+docker compose down
+docker run --rm -v observability_loki-data:/v -v ${PWD}:/b alpine sh -c "rm -rf /v/* && tar xzf /b/loki-data-<time>.tar.gz -C /v"
+docker compose up -d
+```
+
 ## Alloy configs
 
 | File | For | Reads | State |
