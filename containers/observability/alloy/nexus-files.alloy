@@ -1,14 +1,18 @@
-// INTELi7: reads the Nexus log files and sends them to Loki.
+// Reads the Nexus log files of one speaker and sends them to Loki. The same
+// file serves every speaker; the environment tells it where they are:
+//   NEXUS_LOGS_DIR  the logs folder of the client
+//   LOG_HOST        the machine name, the host label
+//   LOKI_URL        where Loki takes pushes, for example http://192.168.1.37:3100/loki/api/v1/push
 // The names and the UTC line stamp are described in the Logs section of
 // docs/operations.md in the nexus-audio repository.
 
 local.file_match "nexus" {
   path_targets = [
-    {__path__ = "/nexus-logs/adapter.log", host = sys.env("LOG_HOST"), role = "adapter"},
-    {__path__ = "/nexus-logs/renderer.log", host = sys.env("LOG_HOST"), role = "renderer"},
-    {__path__ = "/nexus-logs/renderer-b.log", host = sys.env("LOG_HOST"), role = "renderer"},
-    {__path__ = "/nexus-logs/renderer-errors.log", host = sys.env("LOG_HOST"), role = "renderer-errors"},
-    {__path__ = "/nexus-logs/audio-incidents.log", host = sys.env("LOG_HOST"), role = "incidents"},
+    {__path__ = sys.env("NEXUS_LOGS_DIR") + "/adapter.log", host = sys.env("LOG_HOST"), role = "adapter"},
+    {__path__ = sys.env("NEXUS_LOGS_DIR") + "/renderer.log", host = sys.env("LOG_HOST"), role = "renderer"},
+    {__path__ = sys.env("NEXUS_LOGS_DIR") + "/renderer-b.log", host = sys.env("LOG_HOST"), role = "renderer"},
+    {__path__ = sys.env("NEXUS_LOGS_DIR") + "/renderer-errors.log", host = sys.env("LOG_HOST"), role = "renderer-errors"},
+    {__path__ = sys.env("NEXUS_LOGS_DIR") + "/audio-incidents.log", host = sys.env("LOG_HOST"), role = "incidents"},
   ]
 }
 
@@ -47,5 +51,11 @@ loki.process "nexus" {
 loki.write "default" {
   endpoint {
     url = sys.env("LOKI_URL")
+  }
+  // Keep what Loki has not taken on disk, so a Loki that is off (INTELi7 asleep)
+  // gets the lines when it is back.
+  wal {
+    enabled         = true
+    max_segment_age = "720h"
   }
 }

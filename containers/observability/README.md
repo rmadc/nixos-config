@@ -75,6 +75,29 @@ LAN. Windows Firewall decides which other machines can reach them.
   those machines send them, within the 30 days.
 - The Nexus renderer log is overwritten at each renderer start, so it only holds
   the current run.
-- Only the INTELi7 files are collected so far. THINKPAD, RAPTOP and octopi need
-  Alloy on those machines, pointing at `http://192.168.1.37:3100`.
+- Only INTELi7 is collected so far. The configs for the other machines are here
+  but nothing runs them yet (see below).
 - Nothing watches Loki or Grafana. If they are down, nothing sends an alert.
+
+## Alloy configs
+
+| File | For | Reads | State |
+|---|---|---|---|
+| `alloy/nexus-files.alloy` | Any speaker | The Nexus log files, from `NEXUS_LOGS_DIR`, host label from `LOG_HOST` | Runs on INTELi7 in `compose.yaml` |
+| `alloy/journal-raptop.alloy` | RAPTOP | The `nexus-adapter.service` journal | Checked with `alloy validate` only |
+| `alloy/docker-octopi.alloy` | octopi | The Docker logs of the `nexus-audio` Compose project | Checked with `alloy validate` only |
+
+Each file needs `LOKI_URL` (for the others, `http://192.168.1.37:3100/loki/api/v1/push`)
+and `LOG_HOST`. `alloy validate` checks the syntax, not that the run works.
+
+## Catch-up when INTELi7 is off
+
+Alloy keeps its read position in each file, and `loki.write` keeps the lines
+Loki has not taken in a write-ahead log on disk (`wal`). When Loki is back, they
+are sent with the time in the line. Loki accepts them for up to 30 days.
+
+Tested on INTELi7 on 2026-12-03: with Loki stopped, a line was written to
+`adapter.log`. After Loki started again the line arrived with its own time.
+That was Alloy and Loki on one PC. A remote machine has not been tried. The
+`wal` is an experimental Alloy feature, which is why `compose.yaml` runs Alloy
+with `--stability.level=experimental`; the other machines need the same flag.

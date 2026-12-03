@@ -44,15 +44,19 @@ services:
       - run
       - --server.http.listen-addr=0.0.0.0:12345
       - --storage.path=/var/lib/alloy/data
-      - /etc/alloy/intel.alloy
+      # The disk buffer for lines Loki has not taken (loki.write, wal) is still
+      # an experimental Alloy feature.
+      - --stability.level=experimental
+      - /etc/alloy/nexus-files.alloy
     ports:
       # Alloy's own page, reachable only from this machine.
       - "127.0.0.1:12345:12345"
     environment:
       LOKI_URL: http://loki:3100/loki/api/v1/push
       LOG_HOST: INTEL
+      NEXUS_LOGS_DIR: /nexus-logs
     volumes:
-      - ./alloy/intel.alloy:/etc/alloy/intel.alloy:ro
+      - ./alloy/nexus-files.alloy:/etc/alloy/nexus-files.alloy:ro
       - ${NEXUS_LOGS_DIR:-C:/Users/Ra/Code/nexus-wasapi-lab/logs}:/nexus-logs:ro
       - alloy-data:/var/lib/alloy/data
     depends_on:

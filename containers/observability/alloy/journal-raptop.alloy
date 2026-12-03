@@ -1,0 +1,20 @@
+// RAPTOP: the Nexus adapter runs as a systemd service, so its output is in the
+// journal. The renderer files are read by nexus-files.alloy.
+//   LOG_HOST  the machine name, the host label
+//   LOKI_URL  where Loki takes pushes
+
+loki.source.journal "adapter" {
+  matches    = "_SYSTEMD_UNIT=nexus-adapter.service"
+  labels     = {host = sys.env("LOG_HOST"), role = "adapter"}
+  forward_to = [loki.write.journal.receiver]
+}
+
+loki.write "journal" {
+  endpoint {
+    url = sys.env("LOKI_URL")
+  }
+  wal {
+    enabled         = true
+    max_segment_age = "720h"
+  }
+}
