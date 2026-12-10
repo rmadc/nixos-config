@@ -14,6 +14,12 @@ interview story: declarative deployment from Git with a visible diff.
 - Start with one app that is easy to move, such as Homepage, before touching the
   log stack.
 - Decide what Argo CD owns. NixOS hosts stay with `nixos-rebuild`.
+- Add the Trivy Operator once the cluster runs. The Trivy stage in Jenkins
+  scans an image when a pull request changes it. The operator scans what is
+  running in the cluster, so it also reports CVEs published after the merge. It
+  writes reports as cluster resources, which Grafana can chart and alert on.
+  Optional follow-up: sign scanned images with cosign and admit only signed
+  images.
 
 ## Not chosen yet
 
