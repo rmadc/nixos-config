@@ -1,2 +1,4 @@
 # Password hashes and the API password, made by set-passwords.ps1.
 secrets/
+# Certificates and private keys, made by generate-indexer-certs.yml.
+config/wazuh_indexer_ssl_certs/

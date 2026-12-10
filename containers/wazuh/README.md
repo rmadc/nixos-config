@@ -1,17 +1,16 @@
 # Wazuh
 
 A single-node Wazuh (SIEM) lab on INTELi7 with Docker Desktop: manager, indexer
-and dashboard. The compose file and configs are the official ones from
-`wazuh-docker`; this folder holds only the local changes.
+and dashboard. The compose file and configs come from `single-node/` of
+[wazuh-docker](https://github.com/wazuh/wazuh-docker), tag v4.14.11 (commit
+`5eb6bcd0`), under GPLv2. The head of `compose.yaml` lists the local changes.
 
 ## Set up
 
-```powershell
-git clone https://github.com/wazuh/wazuh-docker.git -b v4.14.11 C:\Users\Ra\Code\wazuh-docker
-```
+Run these from this folder:
 
 ```powershell
-docker compose -f C:\Users\Ra\Code\wazuh-docker\single-node\generate-indexer-certs.yml run --rm generator
+docker compose -f generate-indexer-certs.yml run --rm generator
 ```
 
 ```powershell
@@ -19,16 +18,20 @@ pwsh set-passwords.ps1
 ```
 
 `set-passwords.ps1` makes random passwords in `.env`, writes their hashes to
-`secrets/`, starts the stack and loads the users. Git ignores both. It records
-the deployed commits and file hashes in `secrets/deployed.txt`.
+`secrets/`, starts the stack and loads the users. It records the deployed commit
+and file hashes in `secrets/deployed.txt`. Git ignores `.env`, `secrets/` and
+the certificates.
 
 ## Start it again
 
-Run this from this folder:
-
 ```powershell
-docker compose --env-file .env -f C:\Users\Ra\Code\wazuh-docker\single-node\docker-compose.yml -f compose.override.yaml up -d
+docker compose up -d
 ```
+
+## Upgrade
+
+Compare `single-node/` of the new release with this folder, copy over what
+changed and keep the local changes.
 
 ## Open it
 

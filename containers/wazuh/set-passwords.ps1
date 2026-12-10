@@ -3,14 +3,9 @@
 # Running it again keeps the passwords in .env and applies them again.
 $ErrorActionPreference = 'Stop'
 
-$upstream = 'C:\Users\Ra\Code\wazuh-docker'
 $envFile = Join-Path $PSScriptRoot '.env'
 $secrets = Join-Path $PSScriptRoot 'secrets'
-$compose = @(
-    'compose', '--env-file', $envFile,
-    '-f', "$upstream\single-node\docker-compose.yml",
-    '-f', "$PSScriptRoot\compose.override.yaml"
-)
+$compose = 'compose', '-f', "$PSScriptRoot\compose.yaml"
 $indexer = 'wazuh-wazuh.indexer-1'
 $tools = '/usr/share/wazuh-indexer/plugins/opensearch-security/tools'
 $certs = '/usr/share/wazuh-indexer/config/certs'
@@ -104,9 +99,8 @@ if (-not $applied) { throw 'The indexer did not accept the new users after 5 min
 # Record what was deployed.
 @(
     "date: $(Get-Date -Format o)"
-    "wazuh-docker: $(git -C $upstream rev-parse HEAD)"
     "nixos-config: $(git -C $PSScriptRoot rev-parse HEAD)"
-    Get-FileHash "$PSScriptRoot\compose.override.yaml", "$PSScriptRoot\set-passwords.ps1" |
+    Get-FileHash "$PSScriptRoot\compose.yaml", "$PSScriptRoot\set-passwords.ps1" |
         ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" }
 ) | Set-Content "$secrets\deployed.txt"
 
