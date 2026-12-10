@@ -38,6 +38,16 @@ jenkins.{$DOMAIN} {
 	reverse_proxy host.docker.internal:8080
 }
 
+wazuh.{$DOMAIN} {
+	import login
+	reverse_proxy https://host.docker.internal:5601 {
+		transport http {
+			# The Wazuh dashboard uses a certificate from its own authority.
+			tls_insecure_skip_verify
+		}
+	}
+}
+
 # On octopi. Their own ports stay open there: HOME must stay reachable by the
 # phone and the speakers.
 nexus.{$DOMAIN} {
