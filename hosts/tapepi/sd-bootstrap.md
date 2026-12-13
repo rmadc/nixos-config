@@ -73,3 +73,7 @@ ip -4 -br addr show wlan0
 ```
 
 Disconnecting Wi-Fi interrupts a session using that interface. With Ethernet and Wi-Fi connected to the same subnet, the lower-metric Ethernet route was preferred and the Wi-Fi address was unreachable from Windows. Disconnecting Ethernet allowed access to `192.168.1.45` over Wi-Fi.
+
+## Unused hardware and filesystems
+
+TapePi does not use ZFS, onboard Bluetooth, or cameras. Its host configuration disables ZFS support, disables the Pi 3B+ Bluetooth device in its device tree, and prevents the legacy Pi camera and USB webcam modules from loading. These settings require a reboot to take effect. Wi-Fi uses a separate device; the shared HDMI, composite-video, and analogue-audio drivers are left enabled.
