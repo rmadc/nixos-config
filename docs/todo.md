@@ -2,6 +2,15 @@
 
 Ideas that were chosen but not started, newest first.
 
+## OpenBao (secrets manager)
+
+Keep the lab's secrets in one place instead of loose `.env` files on one PC.
+OpenBao is the open source fork of HashiCorp Vault, so the concepts carry over
+to Vault in a job. Do it when there is room for more scope.
+
+- Start with one secret of one service before moving the rest.
+- Plan how it is unsealed after a restart and how it is backed up.
+
 ## k3s with Argo CD (GitOps)
 
 Run a small Kubernetes cluster (k3s) and let Argo CD deploy from this
@@ -25,7 +34,6 @@ interview story: declarative deployment from Git with a visible diff.
 
 - Restic with Backrest: scheduled, encrypted backups with a tested restore. It
   builds on `containers/observability/backup.ps1`.
-- OpenBao or Vault: one place for secrets instead of `.env` files.
 - CrowdSec: blocks abusive IP addresses from the logs, useful once something
   faces the internet.
 - A container registry (Zot or Harbor) with Renovate for automatic version
