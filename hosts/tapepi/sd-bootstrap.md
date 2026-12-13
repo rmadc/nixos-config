@@ -5,7 +5,7 @@ It adds a public key for initial root SSH access; the booted host still needs
 its own repository-managed configuration. Never put a private key in an image.
 The tested source image is `nixos-image-sd-card-26.05.14561.b349185bb79c-aarch64-linux.img`.
 Its SSH service permits root public-key access and NetworkManager uses DHCP.
-Other images may have different defaults. TapePi booted and accepted root SSH over Ethernet with DHCP; the repository configuration has not yet been applied.
+Other images may have different defaults. TapePi booted and accepted root SSH over Ethernet with DHCP, and its repository configuration was subsequently applied.
 
 On Windows, generate a key if needed:
 
@@ -51,3 +51,25 @@ configuration is `hosts/tapepi/configuration.nix`, which imports
 `hosts/tapepi/first-boot.nix` for hostname, user and SSH access. The shared
 module enables NetworkManager and SSH. Apply the committed configuration only
 after reviewing it; validate the new user login before removing root access.
+
+## Connect Wi-Fi
+
+NetworkManager manages Wi-Fi. On TapePi, list networks and connect, replacing the SSID with the actual network name:
+
+```bash
+nmcli device wifi list
+nmcli --ask device wifi connect "YOUR_SSID" ifname wlan0
+ip -4 -br addr show wlan0
+```
+
+Enter the Wi-Fi password at the prompt. NetworkManager stores the connection profile locally on the Pi, outside this repository. Do not commit the password. TapePi uses DHCP; the router reservation assigns Wi-Fi `192.168.1.45` and Ethernet `192.168.1.44`.
+
+If the reservation is changed, reconnect Wi-Fi to request a new lease:
+
+```bash
+nmcli device disconnect wlan0
+nmcli device connect wlan0
+ip -4 -br addr show wlan0
+```
+
+Disconnecting Wi-Fi interrupts a session using that interface. With Ethernet and Wi-Fi connected to the same subnet, the lower-metric Ethernet route was preferred and the Wi-Fi address was unreachable from Windows. Disconnecting Ethernet allowed access to `192.168.1.45` over Wi-Fi.
