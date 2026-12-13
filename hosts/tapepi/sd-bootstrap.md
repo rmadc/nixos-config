@@ -1,11 +1,11 @@
-# Headless Raspberry Pi SD bootstrap
+# TapePi: Raspberry Pi 3B+ SD bootstrap
 
 This procedure adapts an existing NixOS AArch64 SD image using Ubuntu on WSL2.
 It adds a public key for initial root SSH access; the booted host still needs
 its own repository-managed configuration. Never put a private key in an image.
 The tested source image is `nixos-image-sd-card-26.05.14561.b349185bb79c-aarch64-linux.img`.
 Its SSH service permits root public-key access and NetworkManager uses DHCP.
-Other images may have different defaults. Boot and connectivity remain untested.
+Other images may have different defaults. TapePi booted and accepted root SSH over Ethernet with DHCP; the repository configuration has not yet been applied.
 
 On Windows, generate a key if needed:
 
