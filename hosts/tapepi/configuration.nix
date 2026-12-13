@@ -10,6 +10,7 @@
 
   # This SD-card host does not use ZFS or a camera. Keep the shared video and
   # audio drivers: they also provide the HDMI and analogue outputs.
+  networking.modemmanager.enable = false;
   boot.supportedFilesystems.zfs = lib.mkForce false;
   boot.blacklistedKernelModules = [ "bcm2835_v4l2" "uvcvideo" ];
 
