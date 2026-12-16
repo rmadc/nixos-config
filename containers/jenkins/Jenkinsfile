@@ -65,16 +65,32 @@ pipeline {
           images=$(git ls-files -z -- 'containers/*/compose.yaml' | xargs -0 cat | sed -n 's/^ *image: *//p' | grep -v ':local$' | sort -u)
           for image in $images; do
             name=$(echo "$image" | tr '/:' '__')
-            trivy image --quiet --cache-dir /tmp/trivy-cache --scanners vuln               --severity HIGH,CRITICAL --ignore-unfixed --ignorefile .trivyignore.yaml               --format json --output "trivy/$name.json" "$image"
+            # Exceptions are selected by exact image and tag; unrelated images
+            # keep the gate, even when they contain the same CVE.
+            case "$image" in
+              octoprint/octoprint:1.11.8) ignorefile=.trivyignore.yaml ;;
+              wazuh/wazuh-manager:4.14.11) ignorefile=containers/jenkins/trivy-exceptions/wazuh-manager.yaml ;;
+              wazuh/wazuh-indexer:4.14.11) ignorefile=containers/jenkins/trivy-exceptions/wazuh-indexer.yaml ;;
+              wazuh/wazuh-dashboard:4.14.11) ignorefile=containers/jenkins/trivy-exceptions/wazuh-dashboard.yaml ;;
+              *) ignorefile='' ;;
+            esac
+            trivy image --quiet --cache-dir /tmp/trivy-cache --scanners vuln \
+              --severity HIGH,CRITICAL --ignore-unfixed --ignorefile "$ignorefile" \
+              --show-suppressed --format json --output "trivy/$name.json" "$image"
           done
           # Report every image. Only a CRITICAL finding that has a fix and is not
-          # accepted in .trivyignore.yaml fails the build.
+          # accepted in an image-specific exception file fails the build.
           python3 - <<'PY'
 import glob, json, sys
 critical = 0
 for path in sorted(glob.glob('trivy/*.json')):
     counts = {}
     for result in json.load(open(path)).get('Results', []):
+        for suppressed in result.get('ExperimentalModifiedFindings') or []:
+            v = suppressed.get('Finding') or {}
+            if suppressed.get('Status') == 'ignored' and v.get('Severity') == 'CRITICAL':
+                print('ACCEPTED', path, v.get('VulnerabilityID'), v.get('PkgName'),
+                      v.get('InstalledVersion'), '-', suppressed.get('Statement'))
         for v in result.get('Vulnerabilities') or []:
             counts[v['Severity']] = counts.get(v['Severity'], 0) + 1
             if v['Severity'] == 'CRITICAL':

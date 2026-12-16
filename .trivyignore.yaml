@@ -18,3 +18,6 @@ vulnerabilities:
   - id: GHSA-6q48-6c7w-9gw2
     statement: "certifi in octoprint/octoprint 1.11.8. Waiting for a new upstream image."
     expired_at: 2026-12-31
+  - id: CVE-2026-144304
+    statement: "Accept the known certifi trust-store finding for the OctoPrint lab image while awaiting an upstream update."
+    expired_at: 2027-01-31

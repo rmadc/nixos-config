@@ -1,0 +1,8 @@
+# Accepted for this exact 4.14.11 lab image; review at expiry.
+vulnerabilities:
+  - id: CVE-2025-14813
+    statement: "Accept Bouncy Castle finding in wazuh-indexer 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2026-8763
+    statement: "Accept Bouncy Castle finding in wazuh-indexer 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31

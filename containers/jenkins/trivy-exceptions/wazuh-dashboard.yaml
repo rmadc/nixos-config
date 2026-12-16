@@ -1,0 +1,5 @@
+# Accepted for this exact 4.14.11 lab image; review at expiry.
+vulnerabilities:
+  - id: CVE-2026-137199
+    statement: "Accept cross-spawn; advisory describes Windows-only execution finding in wazuh-dashboard 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31

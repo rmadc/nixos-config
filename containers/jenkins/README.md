@@ -11,9 +11,15 @@ a hash of the archive. To check unpacked files, run
 
 The `Scan images` stage runs Trivy on every pinned image in the Compose files,
 on `main` and on pull requests that change a Compose file. It fails the build on
-a CRITICAL vulnerability that has a fix, unless `.trivyignore.yaml` accepts it
-with a reason and an expiry date. HIGH findings are only reported. The JSON
-reports are kept under **Build Artifacts** as `trivy/*.json`.
+a CRITICAL vulnerability that has a fix, unless an image-specific exception
+accepts it with a reason and an expiry date. HIGH findings are only reported.
+The current exceptions are accepted risks for this local lab, not claims that
+the vulnerabilities are harmless. `.trivyignore.yaml` applies only to
+`octoprint/octoprint:1.11.8`; `trivy-exceptions/` contains separate files for
+the three Wazuh 4.14.11 images. Other images do not inherit those exceptions.
+Revisit them at expiry or when changing images. Accepted critical findings are
+printed in the build log and included in the JSON reports under **Build
+Artifacts** as `trivy/*.json`.
 
 After packaging, the `main` build waits up to 10 minutes for approval, then
 simulates a deployment: it verifies the package and unpacks it into a folder in
