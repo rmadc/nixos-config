@@ -16,6 +16,20 @@ host device names and the device rule permits ACM devices, not only one printer.
 The Buster container no longer owns the printer or serves OctoPrint. Its old
 HAProxy service is disabled; the official image serves HTTP on port 80.
 
+## Webcam
+
+The image's built-in mjpg-streamer serves the USB webcam at `/webcam/` on port
+80. `CAMERA_DEV` is the webcam's stable `/hd/v4l/by-id/` path, and the device
+rule permits video devices (major 81). `/hd` is a second read-only mount of
+`/dev`: mjpg-streamer truncates long device paths, so `/host-dev/video0` fails.
+Recreating the container stops a running print, so apply changes only while the
+printer is idle.
+
+The health check is a camera watchdog: every 30 seconds it requests a snapshot
+and, if none arrives within 10 seconds, kills mjpg-streamer so the image's
+supervisor starts it again. The container's health status therefore says nothing
+about OctoPrint itself.
+
 ## Migration notes
 
 - Buster had a custom `OctoPrint-PiLink` / "Pi Music Link" plugin (version
