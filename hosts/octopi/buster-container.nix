@@ -17,6 +17,7 @@
       HOME=/home/pi USER=pi LOGNAME=pi TERM="''${TERM:-xterm}" /usr/bin/setpriv --reuid=pi --regid=pi --init-groups /bin/bash --noprofile --norc
   '') ];
   systemd.services.octopi-buster = {
+    enable = false;
     description = "Debian Buster OctoPrint container";
     wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];

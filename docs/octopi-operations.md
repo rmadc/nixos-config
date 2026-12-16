@@ -1,6 +1,7 @@
 # Octopi operations and migration handoff
 
-This records the observed setup as of 2026-11-25. Runtime state can change; inspect
+This records the migration checkpoint from 2026-11-25, with Buster status updated
+on 2026-12-13. Runtime state can change; inspect
 the host before acting. Never overwrite the original OctoPrint SD card, its
 backup image, or the extracted root filesystem archive. The original archive
 was identified as `D:\SD-images\octopi-rootfs_69eed6d7.tar.xz` on INTELi7;
@@ -26,13 +27,13 @@ verify that path and the backup image location before relying on either.
 
 | Component | Definition | Startup and operational state |
 | --- | --- | --- |
-| Buster | `hosts/octopi/buster-container.nix` | NixOS `octopi-buster.service`; rootfs at `/var/lib/machines/octopi-buster`. |
+| Buster | `hosts/octopi/buster-container.nix` | Stopped and masked on 2026-12-13; retained rootfs at `/var/lib/machines/octopi-buster`. |
 | OctoPrint | `containers/octoprint/compose.yaml` | Official `octoprint/octoprint:1.11.8`, HTTP port 80, `octoprint-data` volume. |
 | Telegram jobs | `containers/telegram/compose.yaml` | Three separately built services: `hb-status`, `mark-as-read`, `moon-clock`. |
 | Portainer | `containers/portainer/compose.yaml` | `portainer/portainer-ce:lts`, HTTPS UI on port 9443 (LAN), `portainer-data` volume. Needs the NixOS firewall rule. Deployed and running; the admin user was created in the UI on 2026-11-24. |
 | DockGraph | `containers/dockgraph/compose.yaml` | `dockgraph/dockgraph:0.5.0`, read-only topology viewer, LAN port 7800, no password (home-lab choice), no volume. Needs the NixOS firewall rule. |
 
-Docker and Buster's systemd unit are enabled at boot. The six Docker
+Docker is enabled at boot; the Buster systemd unit is masked. The six Docker
 containers use `restart: unless-stopped`; Docker restarts existing containers,
 but does not automatically create them from Git on a fresh host. A manually
 stopped container can remain stopped. NixOS deploys do not apply Compose edits.
@@ -114,8 +115,15 @@ current image digests if exact deployments matter.
 
 ## Buster and remaining work
 
-Buster shares the host network; it is not network-isolated. SSH to the guest
-is available on host port 2222 (user `pi`; use the existing authorized key).
+Buster was stopped and its service masked on 2026-12-13. Its retained filesystem
+is at `/var/lib/machines/octopi-buster`; `/home/ra/buster` is a convenience
+symlink to it. The guest SSH service on port 2222 is unavailable while Buster
+is stopped. The `ra` account has traversal access to `/var/lib/machines` and
+read/traversal access to the existing Buster tree via POSIX ACLs (set on
+2026-12-13); no write access was added. Newly created files may need their own
+ACLs. The retained tree can contain credentials and other private data.
+
+When running, Buster shares the host network; it is not network-isolated.
 Its cron, `erika-watchdog` and `erika-telegram` services were running at the
 checkpoint. The six obsolete FTX lending-rate cron entries were commented out
 in Buster `/etc/crontab`; scripts and logs remain. A pre-change copy is at
