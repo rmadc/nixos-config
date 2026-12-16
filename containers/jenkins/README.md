@@ -10,7 +10,7 @@ a hash of the archive. To check unpacked files, run
 `sha256sum -c /path/to/FILES.sha256` from the folder they were unpacked into.
 
 The `Scan images` stage runs Trivy on every pinned image in the Compose files,
-on `main` and on pull requests that change a Compose file. It fails the build on
+on `main` and when a build changes a Compose file or the scan policy. It fails the build on
 a CRITICAL vulnerability that has a fix, unless an image-specific exception
 accepts it with a reason and an expiry date. HIGH findings are only reported.
 The current exceptions are accepted risks for this local lab, not claims that

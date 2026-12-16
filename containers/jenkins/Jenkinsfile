@@ -54,9 +54,16 @@ pipeline {
     }
 
     stage('Scan images') {
-      // Slow (it downloads each image's layers and the vulnerability database),
-      // so only on main and on pull requests that touch a Compose file.
-      when { anyOf { branch 'main'; changeset 'containers/*/compose.yaml' } }
+      // Scan when image declarations or the scan policy change, as well as on main.
+      when {
+        anyOf {
+          branch 'main'
+          changeset 'containers/*/compose.yaml'
+          changeset 'containers/jenkins/Jenkinsfile'
+          changeset 'containers/jenkins/trivy-exceptions/*.yaml'
+          changeset '.trivyignore.yaml'
+        }
+      }
       steps {
         sh '''
           rm -rf trivy && mkdir trivy
