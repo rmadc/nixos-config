@@ -1,0 +1,29 @@
+# Accepted for this exact 4.14.11 lab image; review at expiry.
+vulnerabilities:
+  - id: CVE-2026-102268
+    statement: "Accept PyJWT finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2026-63374
+    statement: "Accept anyio finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2026-144304
+    statement: "Accept certifi finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2026-33186
+    statement: "Accept bundled Filebeat gRPC finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2022-23806
+    statement: "Accept bundled Filebeat Go runtime finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2023-24538
+    statement: "Accept bundled Filebeat Go runtime finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2023-24540
+    statement: "Accept bundled Filebeat Go runtime finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2024-24790
+    statement: "Accept bundled Filebeat Go runtime finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
+  - id: CVE-2025-68121
+    statement: "Accept bundled Filebeat Go runtime finding in wazuh-manager 4.14.11 for the local lab; review when upstream images change."
+    expired_at: 2027-01-31
