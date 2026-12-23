@@ -55,7 +55,8 @@ A rehearsal on a copy went from about 28,000 recorded series to about 300:
 - **Deleting does not shrink the recent writes.** The log of new readings (the
   write-ahead log) is only crossed out, and is discarded by Prometheus' own
   housekeeping every couple of hours. Measured right after deleting, the total
-  looks far too big. This was not watched to the end.
+  looks far too big. On the real run, hours later, that log had already been
+  tidied and the whole directory was 23 MB straight after deleting.
 - For the same reason, deleted series stay listed, empty, for a few hours.
 - A graph may change because it was counting something that is now gone. Here,
   received network traffic had counted the cluster's internal pod traffic on top
