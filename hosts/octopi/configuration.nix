@@ -136,9 +136,9 @@
     enabledCollectors = [ "systemd" ];
   };
 
-  # Accept port 9100 only from INTELi7.
+  # Accept port 9100 only from INTELi7 and the two cluster nodes.
   networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -p tcp -s 192.168.1.37 --dport 9100 -j nixos-fw-accept
+    iptables -A nixos-fw -p tcp -s 192.168.1.37,192.168.1.48,192.168.1.52 --dport 9100 -j nixos-fw-accept
   '';
 
   # Static Ethernet address. Any wired interface gets 192.168.1.81/24.

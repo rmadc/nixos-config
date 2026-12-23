@@ -10,9 +10,10 @@
     enabledCollectors = [ "systemd" ];
   };
 
-  # The metrics page has no authentication, so only INTELi7 may reach it.
+  # The metrics page has no authentication, so only INTELi7 and
+  # the two cluster nodes may reach it.
   networking.firewall.extraCommands = ''
-    iptables -A nixos-fw -p tcp -s 192.168.1.37 --dport 9100 -j nixos-fw-accept
+    iptables -A nixos-fw -p tcp -s 192.168.1.37,192.168.1.48,192.168.1.52 --dport 9100 -j nixos-fw-accept
   '';
 
   services.alloy = {

@@ -17,8 +17,9 @@ Each machine or tool now deploys from its own repository. The map is in the
 README of [homelab-compose](https://github.com/rmadc/homelab-compose). Left to do:
 
 - Move the stacks still under `containers/` to `homelab-compose`, when there is
-  another reason to change them. Start with Prometheus: it reads its files from
-  a developer checkout, which should not run anything.
+  another reason to change them. They read their files from a developer
+  checkout, which should not run anything. Prometheus moves to the cluster
+  instead, because INTELi7 sleeps.
 - Before the observability stack moves, move the three Alloy files that
   `hosts/raptop/log-shipping.nix` and `hosts/pitufa/monitoring.nix` read from
   `containers/observability/alloy/` into those host folders.
@@ -28,8 +29,9 @@ README of [homelab-compose](https://github.com/rmadc/homelab-compose). Left to d
 
 ## Nexus on the cluster
 
-Argo CD deploys Jenkins, Headlamp and the Longhorn route from
-[homelab-k8s](https://github.com/rmadc/homelab-k8s). Nexus is not there yet. The
+Argo CD deploys Headlamp and Longhorn from
+[homelab-k8s](https://github.com/rmadc/homelab-k8s). Jenkins is written there but
+not registered, and Nexus is not there yet. The
 plan and its open questions are in the nexus-audio repository,
 `docs/delivery-plan.md`. octopi stays on plain Docker: it has too little memory
 for k3s.

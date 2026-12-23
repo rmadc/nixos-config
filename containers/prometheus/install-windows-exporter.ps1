@@ -7,7 +7,7 @@
 # reach it (Prometheus on INTELi7 runs in Docker, so it can arrive from 127.0.0.1). Running the script again reinstalls the service and the rule.
 [CmdletBinding()]
 param(
-  [string[]]$AllowFrom = @('192.168.1.37', '127.0.0.1'),
+  [string[]]$AllowFrom = @('192.168.1.37', '127.0.0.1', '192.168.1.48', '192.168.1.52'),
   [int]$Port = 9182
 )
 $ErrorActionPreference = 'Stop'
