@@ -5,6 +5,9 @@ below use `octopi` as an example and are run on that Pi unless otherwise stated.
 Its flake entry selects `hosts/octopi/configuration.nix`, which imports the
 hardware and legacy container modules and enables Docker and Compose.
 
+Several machines and running stacks read files straight from their checkout of
+this tree, so a pull or an edit there can change something that is running.
+
 ## Layout and shared settings
 
 | Path | Contents |
