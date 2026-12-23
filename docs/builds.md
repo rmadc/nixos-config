@@ -23,6 +23,14 @@ arm64 hosts too. Only the build steps need arm64 hardware. The switch runs with
 `--max-jobs 0`, so a missing result fails the job instead of building on the
 machine. Pull requests are built as a check.
 
+## Who does what
+
+The steps live in a `Jenkinsfile` in this repository. Jenkins notices a merge by
+checking GitHub every few minutes, as GitHub cannot reach the LAN, and starts an
+agent pod that runs Nix and is removed afterwards. Argo CD keeps Jenkins and
+Attic installed and takes no part in the builds. Nothing is switched without a
+run started by hand in Semaphore.
+
 ## Why this shape
 
 - Local first, chosen over GitHub Actions with a hosted cache.
