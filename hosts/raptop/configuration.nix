@@ -63,9 +63,11 @@
     options = [ "nofail" ];
   };
 
-  # Allow this Windows computer to log in as ra using its SSH key.
+  # Keys that may log in as ra: this Windows computer, and Semaphore, which
+  # switches this host through homelab-ansible.
   users.users.ra.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHh7HhicfejqPH0IyGoOwO/YnDevmpeRQ40frTn9Aysg codex-nixostop"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICOs7E9iVByjaMZVU0m6m8ZU4nqJJkD2MR8PM9zera8b ansible-nodes"
   ];
 
   # Allow ra to run sudo commands without a password.
