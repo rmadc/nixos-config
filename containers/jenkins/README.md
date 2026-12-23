@@ -106,6 +106,17 @@ for the default branch:
 Merging then needs this lab to be running. If it cannot run, the ruleset can be
 disabled temporarily.
 
+## The other homelab repositories
+
+Each has a `Jenkinsfile` in its root and a job made by `jobs.ps1`, so those jobs
+are not set up by hand. The agent image holds the tools they need. The
+`github-token` credential must cover every repository listed in the script.
+
+```powershell
+pwsh jobs.ps1
+pwsh jobs.ps1 -Apply
+```
+
 ## Test before pushing
 
 The dev container in [`.devcontainer/`](../../.devcontainer/) provides Git,
