@@ -6,7 +6,14 @@ the running one. See "Cleaning old history" in README.md.
     python clean-history.py            # only count, delete nothing
     python clean-history.py --delete   # delete, then check what survived
 """
-import collections, json, pathlib, re, sys, time, urllib.parse, urllib.request
+import collections
+import json
+import pathlib
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
 import yaml
 
 URL = "http://127.0.0.1:9099"
