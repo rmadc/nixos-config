@@ -27,6 +27,16 @@ The endpoint link on the targets page does not open in the Windows browser.
 Prometheus replaces `localhost` in the link with its own hostname, which is the
 container ID. Scraping is not affected. Use the `/metrics` URL above.
 
+## What is kept
+
+Only what answers "what is wrong with this machine or program?": about 40 metrics
+per machine and 10 per program. `prometheus.yml` lists them; everything else is
+dropped before it is stored. To keep something new, add a rule there and restart
+the service. What was not kept cannot be recovered.
+
+Samples are kept for one year or 30 GB, whichever comes first. They are in an
+anonymous Docker volume: never recreate the stack with `-V` or `down -v`.
+
 ## Pi host metrics
 
 `hosts/octopi/configuration.nix` is where `node_exporter` runs as a NixOS service
@@ -40,9 +50,6 @@ stops until the rule is updated, so reserve the address in the router.
 This lab is not fully realistic: Prometheus runs in Docker Desktop on INTELi7, so
 it collects nothing while that PC is off or asleep. In production it would run on
 an always-on server.
-
-The `node-exporter` service in `compose.yaml` is only a practice target. It does
-not report the real INTELi7 host.
 
 ## Windows PCs
 

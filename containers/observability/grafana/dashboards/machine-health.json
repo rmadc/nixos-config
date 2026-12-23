@@ -131,7 +131,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (host) (node_systemd_unit_state{job=~\"machines|windows\",host=~\"$host\",state=\"failed\"})",
+          "expr": "sum by (host) (node_systemd_units{job=~\"machines|windows\",host=~\"$host\",state=\"failed\"})",
           "legendFormat": "{{host}}",
           "refId": "A",
           "instant": true,
@@ -377,7 +377,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\"} * on(instance,chip,sensor) group_left(label) node_hwmon_sensor_label{label!~\"Core .*|Sensor .*\"}, \"label\", \"CPU package\", \"label\", \"Package id .*\") or label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",chip=~\"thermal_.*\",sensor=\"temp0\"} unless on(instance) node_hwmon_sensor_label, \"label\", \"board\", \"\", \"\")",
+          "expr": "node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",label!=\"\"} or on(instance) (label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\"} * on(instance,chip,sensor) group_left(label) node_hwmon_sensor_label{label!~\"Core .*|Sensor .*\"}, \"label\", \"CPU package\", \"label\", \"Package id .*\") or label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",chip=~\"thermal_.*\",sensor=\"temp0\"} unless on(instance) node_hwmon_sensor_label, \"label\", \"board\", \"\", \"\"))",
           "legendFormat": "{{host}} {{label}}",
           "refId": "A",
           "instant": false,
