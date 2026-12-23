@@ -37,6 +37,98 @@ the service. What was not kept cannot be recovered.
 Samples are kept for one year or 30 GB, whichever comes first. They are in an
 anonymous Docker volume: never recreate the stack with `-V` or `down -v`.
 
+## Cleaning old history
+
+Dropping a metric in `prometheus.yml` only stops new readings. Old ones stay for
+the whole retention period. Delete them after a big cut in what is kept, and
+before moving the history to another server.
+
+### What was found (first migration to the short list)
+
+A rehearsal on a copy went from about 28,000 recorded series to about 300:
+
+| Part of the data directory | Before | After deleting |
+|---|---|---|
+| Blocks (`01...` folders), the filed history | 749 MB, 548 million readings | 18 MB, 6.8 million |
+| `wal` and `chunks_head`, the recent writes | 131 MB | 131 MB |
+
+- **Deleting does not shrink the recent writes.** The log of new readings (the
+  write-ahead log) is only crossed out, and is discarded by Prometheus' own
+  housekeeping every couple of hours. Measured right after deleting, the total
+  looks far too big. On the real run, hours later, that log had already been
+  tidied and the whole directory was 23 MB straight after deleting.
+- For the same reason, deleted series stay listed, empty, for a few hours.
+- A graph may change because it was counting something that is now gone. Here,
+  received network traffic had counted the cluster's internal pod traffic on top
+  of the network card.
+- Compare the number of readings of every kept series before and after. The
+  script does this.
+
+### Steps
+
+Run these in PowerShell from the repository root. Python needs `pyyaml`. There is
+a gap of a few minutes in the graphs.
+
+1. Note the data volume and image, then stop Prometheus.
+
+   ```powershell
+   $vol = docker inspect prometheus-lab-prometheus-1 --format '{{range .Mounts}}{{if eq .Destination "/prometheus"}}{{.Name}}{{end}}{{end}}'
+   $img = docker inspect prometheus-lab-prometheus-1 --format '{{.Config.Image}}'
+   docker stop prometheus-lab-prometheus-1
+   ```
+
+2. Back the data up.
+
+   ```powershell
+   docker volume create prometheus-backup
+   docker run --rm --user root --entrypoint sh -v "${vol}:/from:ro" -v prometheus-backup:/to $img -c 'cp -a /from/. /to/ && du -sh /to'
+   ```
+
+3. Start a temporary Prometheus on the data, with deleting switched on. Keep the
+   retention flags: without them it keeps only 15 days and drops the rest.
+
+   ```powershell
+   docker run -d --name promclean -p 127.0.0.1:9099:9090 -v "${vol}:/prometheus" --entrypoint sh $img -c 'echo "global: {}" > /tmp/empty.yml; exec prometheus --config.file=/tmp/empty.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=1y --storage.tsdb.retention.size=30GB --web.enable-admin-api'
+   ```
+
+4. Count first, then delete. Stop if the counts look wrong. A job listed here
+   that you still scrape under another name would lose its history.
+
+   ```powershell
+   python containers/prometheus/clean-history.py
+   ```
+
+   ```powershell
+   python containers/prometheus/clean-history.py --delete
+   ```
+
+5. Remove the temporary Prometheus and start the real one.
+
+   ```powershell
+   docker rm -f promclean
+   docker start prometheus-lab-prometheus-1
+   ```
+
+6. Look at the Grafana dashboards. Days later, when satisfied, drop the backup.
+
+   ```powershell
+   docker volume rm prometheus-backup
+   ```
+
+To go back instead of step 6, with `$vol` still set:
+
+```powershell
+docker stop prometheus-lab-prometheus-1
+```
+
+```powershell
+docker run --rm --user root --entrypoint sh -v prometheus-backup:/from:ro -v "${vol}:/to" $img -c 'rm -rf /to/* && cp -a /from/. /to/'
+```
+
+```powershell
+docker start prometheus-lab-prometheus-1
+```
+
 ## Pi host metrics
 
 `hosts/octopi/configuration.nix` is where `node_exporter` runs as a NixOS service
