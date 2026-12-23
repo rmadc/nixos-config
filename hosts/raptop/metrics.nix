@@ -1,4 +1,4 @@
-# Host and systemd metrics for Prometheus on INTELi7 (containers/prometheus).
+# Host and systemd metrics for Prometheus on INTELi7 (homelab-compose, inteli7/prometheus).
 # The metrics page has no authentication, so only INTELi7 and the
 # two cluster nodes may reach it.
 { ... }:
