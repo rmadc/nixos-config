@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Files
+    type: file
+    allowUiUpdates: false
+    # Look for changed files instead of waiting to be told about them, which
+    # never happens here. Must stay above 10. See README.md, "Dashboard files".
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana-dashboards

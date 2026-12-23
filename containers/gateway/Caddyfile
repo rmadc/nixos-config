@@ -1,0 +1,69 @@
+# Every site is https://<name>.{$DOMAIN}. The certificates come from Caddy's own
+# certificate authority, so a device must trust its root certificate once
+# (see README.md). Each protected site asks Authelia first.
+{
+	# Do not try public certificate authorities for private addresses.
+	local_certs
+}
+
+(login) {
+	forward_auth authelia:9091 {
+		uri /api/authz/forward-auth
+		copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+	}
+}
+
+auth.{$DOMAIN} {
+	reverse_proxy authelia:9091
+}
+
+# On INTELi7. host.docker.internal is this PC.
+grafana.{$DOMAIN} {
+	import login
+	reverse_proxy host.docker.internal:3000
+}
+
+home.{$DOMAIN} {
+	import login
+	reverse_proxy host.docker.internal:3001
+}
+
+prometheus.{$DOMAIN} {
+	import login
+	reverse_proxy host.docker.internal:9090
+}
+
+jenkins.{$DOMAIN} {
+	import login
+	reverse_proxy host.docker.internal:8080
+}
+
+# On octopi. Their own ports stay open there: HOME must stay reachable by the
+# phone and the speakers.
+nexus.{$DOMAIN} {
+	import login
+	reverse_proxy 192.168.1.81:32127
+}
+
+portainer.{$DOMAIN} {
+	import login
+	reverse_proxy https://192.168.1.81:9443 {
+		transport http {
+			# Portainer uses a self-signed certificate.
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+dockgraph.{$DOMAIN} {
+	import login
+	reverse_proxy 192.168.1.81:7800 {
+		# Dockgraph refuses any other Host header.
+		header_up Host 192.168.1.81:7800
+	}
+}
+
+octopi.{$DOMAIN} {
+	import login
+	reverse_proxy 192.168.1.81:80
+}

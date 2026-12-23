@@ -1,0 +1,33 @@
+// PITUFA: the whole journal, so that power warnings from the kernel are kept.
+// What Loki has not taken stays on disk until INTELi7 is back.
+
+loki.relabel "journal" {
+  forward_to = []
+
+  rule {
+    source_labels = ["__journal__systemd_unit"]
+    target_label  = "unit"
+  }
+
+  rule {
+    source_labels = ["__journal_priority_keyword"]
+    target_label  = "level"
+  }
+}
+
+loki.source.journal "system" {
+  relabel_rules = loki.relabel.journal.rules
+  labels        = {host = "pitufa", role = "journal"}
+  forward_to    = [loki.write.default.receiver]
+}
+
+loki.write "default" {
+  endpoint {
+    url = "http://192.168.1.37:3100/loki/api/v1/push"
+  }
+
+  wal {
+    enabled         = true
+    max_segment_age = "720h"
+  }
+}

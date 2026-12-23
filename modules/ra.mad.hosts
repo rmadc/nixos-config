@@ -1,0 +1,13 @@
+# Records for ra.mad. One line per address; extra names on the line are aliases.
+# This file is the only copy of the records. Every resolver gets it from here.
+192.168.1.1 router.ra.mad
+192.168.1.10 dns.ra.mad
+192.168.1.37 inteli7.ra.mad dockhand.ra.mad jenkins.ra.mad
+192.168.1.38 thinkpad.ra.mad
+192.168.1.43 raptop.ra.mad ubuntutop.ra.mad
+192.168.1.45 tapepi.ra.mad
+192.168.1.47 beddy.ra.mad
+192.168.1.48 naked.ra.mad argocd.ra.mad headlamp.ra.mad longhorn.ra.mad
+192.168.1.49 domo.ra.mad
+192.168.1.53 pitufa.ra.mad
+192.168.1.81 octopi.ra.mad octoprint.ra.mad nexus.ra.mad portainer.ra.mad dockgraph.ra.mad semaphore.ra.mad

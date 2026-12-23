@@ -1,0 +1,39 @@
+# Gateway on INTELi7: Caddy terminates TLS and Authelia asks for a login before
+# any protected site opens. Run it from this folder (see README.md):
+#   docker compose up -d
+name: gateway
+
+services:
+  caddy:
+    image: caddy:2.11.9
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in containers/gateway/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Holds the local certificate authority. Back it up with the rest.
+      - caddy-data:/data
+    depends_on:
+      - authelia
+    restart: unless-stopped
+
+  authelia:
+    image: authelia/authelia:4.39.28
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in containers/gateway/.env}
+      AUTHELIA_SESSION_SECRET: ${AUTHELIA_SESSION_SECRET:?Set it in containers/gateway/.env}
+      AUTHELIA_STORAGE_ENCRYPTION_KEY: ${AUTHELIA_STORAGE_ENCRYPTION_KEY:?Set it in containers/gateway/.env}
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET: ${AUTHELIA_JWT_SECRET:?Set it in containers/gateway/.env}
+      X_AUTHELIA_CONFIG_FILTERS: template
+    volumes:
+      - ./authelia/configuration.yml:/config/configuration.yml:ro
+      # Not in Git: the users and their password hashes.
+      - ./secrets/users_database.yml:/config/users_database.yml:ro
+      - authelia-data:/data
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  authelia-data:

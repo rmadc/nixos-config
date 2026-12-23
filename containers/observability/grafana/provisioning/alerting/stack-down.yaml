@@ -1,0 +1,65 @@
+# Alerts on Prometheus data. Grafana cannot report that Grafana itself is down.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: stack-down
+    folder: Nexus
+    interval: 1m
+    rules:
+      - uid: stack-down
+        title: Log or metrics service is down
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model:
+              # up is 0 when the last scrape failed. Loki, Grafana and Prometheus
+              # are scraped by the lab Prometheus.
+              expr: 'count(up{job=~"loki|grafana|prometheus"} == 0) or vector(0)'
+              instant: true
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: Alerting
+        execErrState: Alerting
+        for: 5m
+        annotations:
+          summary: "Loki, Grafana or Prometheus does not answer on INTELi7. Check Docker Desktop."
+        labels:
+          severity: warning
+
+      - uid: machine-down
+        title: A machine does not answer metrics scrapes
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model:
+              # INTEL is left out until windows_exporter is installed on it.
+              expr: 'count(up{job=~"machines|windows",host!="INTEL"} == 0) or vector(0)'
+              instant: true
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: A
+              refId: B
+              conditions:
+                - evaluator: {type: gt, params: [0]}
+        noDataState: OK
+        execErrState: OK
+        for: 15m
+        annotations:
+          summary: "A machine has not answered Prometheus for 15 minutes. See the Machine health dashboard."
+        labels:
+          severity: warning

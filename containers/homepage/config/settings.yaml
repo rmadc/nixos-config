@@ -1,0 +1,37 @@
+title: Nexus Lab
+description: Multiroom audio, logs, metrics and CI on a home network
+theme: light
+color: pink
+headerStyle: boxedWidgets
+cardBlur: sm
+statusStyle: dot
+hideVersion: true
+fiveColumns: true
+useEqualHeights: true
+target: _blank
+quicklaunch:
+  searchDescriptions: true
+  hideInternetSearch: false
+  showSearchSuggestions: true
+providers: {}
+layout:
+  Nexus Audio:
+    style: row
+    columns: 4
+    icon: mdi-speaker-wireless
+  Machines:
+    style: row
+    columns: 4
+    icon: mdi-server
+  Observability:
+    style: row
+    columns: 4
+    icon: mdi-chart-line
+  Build and tools:
+    style: row
+    columns: 4
+    icon: mdi-hammer-wrench
+  Code:
+    style: row
+    columns: 2
+    icon: si-github
