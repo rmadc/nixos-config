@@ -129,7 +129,7 @@
   networking.firewall.allowedUDPPorts = [ 48790 ];
 
 
-  # Host and systemd metrics for Prometheus (containers/prometheus).
+  # Host and systemd metrics for Prometheus (homelab-compose).
   services.prometheus.exporters.node = {
     enable = true;
     port = 9100;

@@ -17,8 +17,8 @@ Each machine or tool now deploys from its own repository. The map is in the
 README of [homelab-compose](https://github.com/rmadc/homelab-compose). Left to do:
 
 - Move the stacks still under `containers/` to `homelab-compose`, when there is
-  another reason to change them. Start with Prometheus: it reads its files from
-  a developer checkout, which should not run anything.
+  another reason to change them. The ones on INTELi7 read their files from a
+  developer checkout, which should not run anything.
 - Before the observability stack moves, move the three Alloy files that
   `hosts/raptop/log-shipping.nix` and `hosts/pitufa/monitoring.nix` read from
   `containers/observability/alloy/` into those host folders.
@@ -48,6 +48,4 @@ speaker rollout is not part of it yet.
   faces the internet.
 - A container registry (Zot or Harbor) with Renovate for automatic version
   updates of the pinned images.
-- Windows exporter on INTELi7 (needs one administrator run, see
-  `containers/prometheus/README.md`).
 - Alerts to a phone: a Telegram bot token for Grafana's contact point.

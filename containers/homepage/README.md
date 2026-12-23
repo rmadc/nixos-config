@@ -22,8 +22,7 @@ docker compose up -d
 ## What the cards read
 
 - **Machine cards** (octopi, RAPTOP, THINKPAD, INTEL): CPU, memory, disk and
-  uptime from Prometheus (`containers/prometheus`), plus a ping. INTEL shows
-  dashes until `windows_exporter` is installed on it.
+  uptime from [Prometheus](https://github.com/rmadc/homelab-compose/tree/main/inteli7/prometheus), plus a ping.
 - **Log cards**: lines in the last hour, error lines and the song start SLI
   from Loki, with links to the Grafana dashboards.
 - **HOME cards**: state, volume, connected phones, group health, sync reference
