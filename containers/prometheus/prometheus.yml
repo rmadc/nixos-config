@@ -78,19 +78,6 @@ scrape_configs:
         regex: node_boot_time_seconds|[a-z]+os_info|[a-z]+_generation_(number|built_timestamp_seconds)
         target_label: __tmp_keep
         replacement: "yes"
-      # Say what the sensor measures, so graphs need no chip and sensor names.
-      - source_labels: [__name__, chip, sensor]
-        regex: node_hwmon_temp_celsius;platform_coretemp_0;temp1
-        target_label: label
-        replacement: CPU package
-      - source_labels: [__name__, chip, sensor]
-        regex: node_hwmon_temp_celsius;platform_dell_smm_hwmon;temp2
-        target_label: label
-        replacement: Ambient
-      - source_labels: [__name__, chip, sensor]
-        regex: node_hwmon_temp_celsius;thermal_thermal_zone0;temp0
-        target_label: label
-        replacement: board
       # Drop everything that no rule above marked.
       - source_labels: [__tmp_keep]
         regex: "yes"
