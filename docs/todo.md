@@ -51,5 +51,5 @@ speaker rollout is not part of it yet.
 - A container registry (Zot or Harbor) with Renovate for automatic version
   updates of the pinned images.
 - Windows exporter on INTELi7 (needs one administrator run, see
-  `containers/prometheus/README.md`).
+  `inteli7/prometheus/README.md` in `homelab-compose`).
 - Alerts to a phone: a Telegram bot token for Grafana's contact point.

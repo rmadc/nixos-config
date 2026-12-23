@@ -2,7 +2,7 @@
 
 Loki stores logs, Grafana shows them, and Alloy reads the Nexus Audio log files
 on INTELi7 and sends them to Loki. It runs in Docker Desktop on INTELi7, like the
-[Prometheus lab](../prometheus/README.md). Nexus Audio writes the logs; this
+[Prometheus lab](https://github.com/rmadc/homelab-compose/tree/main/inteli7/prometheus/README.md). Nexus Audio writes the logs; this
 folder only collects them. The log names and line format are described in the
 Logs section of `docs/operations.md` in the `nexus-audio` repository.
 
