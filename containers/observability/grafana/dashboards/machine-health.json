@@ -377,9 +377,31 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",label!=\"\"} or on(instance) (label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",label=\"\"} * on(instance,chip,sensor) group_left(label) node_hwmon_sensor_label{label!~\"Core .*|Sensor .*\"}, \"label\", \"CPU package\", \"label\", \"Package id .*\") or label_replace(node_hwmon_temp_celsius{job=~\"machines|windows\",host=~\"$host\",label=\"\",chip=~\"thermal_.*\",sensor=\"temp0\"} unless on(instance) node_hwmon_sensor_label, \"label\", \"board\", \"\", \"\"))",
-          "legendFormat": "{{host}} {{label}}",
+          "expr": "max without(label) (node_hwmon_temp_celsius{job=\"machines\",host=~\"$host\",chip=\"platform_coretemp_0\",sensor=\"temp1\"})",
+          "legendFormat": "{{host}} CPU",
           "refId": "A",
+          "instant": false,
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max without(label) (node_hwmon_temp_celsius{job=\"machines\",host=~\"$host\",chip=\"thermal_thermal_zone0\",sensor=\"temp0\"}) unless on(instance) node_hwmon_temp_celsius{chip=\"platform_coretemp_0\"}",
+          "legendFormat": "{{host}} CPU",
+          "refId": "B",
+          "instant": false,
+          "range": true
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "max without(label) (node_hwmon_temp_celsius{job=\"machines\",host=~\"$host\",chip=\"platform_dell_smm_hwmon\",sensor=\"temp2\"})",
+          "legendFormat": "{{host}} air inside",
+          "refId": "C",
           "instant": false,
           "range": true
         }
@@ -392,7 +414,8 @@
           }
         },
         "overrides": []
-      }
+      },
+      "description": "The names are set here. Prometheus stores the raw chip and sensor. The queries ignore the label \"label\", which some samples of 2026-12-23 carry."
     },
     {
       "id": 10,
