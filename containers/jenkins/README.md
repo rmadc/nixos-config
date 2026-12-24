@@ -1,7 +1,7 @@
 # Jenkins lab
 
 A Jenkins controller and one build agent on INTELi7. It checks pull requests and
-`main` of this repository and reports the result to GitHub. It deploys nothing.
+`main` of this repository and the other homelab ones, and reports the result to GitHub. It deploys nothing.
 
 The `Scan images` stage runs Trivy on every pinned image in the Compose files,
 every afternoon on `main` (around 15:00, Europe/Madrid), and in builds whose changes include a Compose file. It fails the build on
@@ -12,7 +12,7 @@ reports are kept under **Build Artifacts** as `trivy/*.json`.
 | File | Contents |
 | --- | --- |
 | `compose.yaml` | Controller and agent containers |
-| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy, Trivy) |
+| `agent/Dockerfile` | Build tools available on the agent (ShellCheck, Ruff, pytest, yamllint, Alloy, Trivy, and the tools of the other repositories) |
 | `Jenkinsfile` | The checks that run |
 | `.env.example` | Template for the untracked `.env` file |
 | [`ruff.toml`](../../ruff.toml) | Python lint rules, in the repository root |
@@ -22,8 +22,8 @@ Run the commands below from this directory.
 
 ## What is not in Git
 
-Only the files above are in Git. Jobs, plugins, users and credentials are set up
-in the web interface and stored in the `jenkins-home` volume. The agent secret
+Only the files above are in Git. Apart from the jobs `jobs.ps1` creates, jobs,
+plugins, users and credentials are set up in the web interface and stored in the `jenkins-home` volume. The agent secret
 is in `.env`. Deleting the volume means repeating the setup below.
 
 ## Set up from scratch
@@ -65,7 +65,7 @@ plugins** and create your admin user.
 ### 3. GitHub token
 
 On GitHub, create a fine-grained personal access token limited to this
-repository, with an expiry date and these repository permissions:
+repository and those listed in `jobs.ps1`, with an expiry date and these repository permissions:
 
 | Permission | Access |
 | --- | --- |
@@ -105,6 +105,17 @@ for the default branch:
 
 Merging then needs this lab to be running. If it cannot run, the ruleset can be
 disabled temporarily.
+
+## The other homelab repositories
+
+Each has a `Jenkinsfile` in its root and a job made by `jobs.ps1`, so those jobs
+are not set up by hand. The agent image holds the tools they need. The
+`github-token` credential must cover every repository listed in the script.
+
+```powershell
+pwsh jobs.ps1
+pwsh jobs.ps1 -Apply
+```
 
 ## Test before pushing
 
