@@ -10,6 +10,7 @@ pipeline {
   stages {
     stage('Checks') {
       parallel {
+        // plain: Looks for mistakes in the small programs that run chores.
         stage('Check scripts') {
           steps {
             // Every shell script tracked by Git. If none is found, ShellCheck
@@ -18,12 +19,14 @@ pipeline {
           }
         }
 
+        // plain: Looks for mistakes in the Python code.
         stage('Lint Python') {
           steps {
             sh 'ruff check .'
           }
         }
 
+        // plain: Makes sure the settings files and dashboards can be read.
         stage('Validate configs') {
           steps {
             sh '''
@@ -43,6 +46,7 @@ pipeline {
       }
     }
 
+    // plain: Looks for known security holes in the software we run.
     stage('Scan images') {
       // Slow (it downloads each image's layers and the vulnerability database),
       // so only once a day and when a Compose file changes.
