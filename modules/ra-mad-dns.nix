@@ -41,6 +41,9 @@ in
       domain = domain;
       local = "/${domain}/";
       addn-hosts = "${./ra.mad.hosts}";
+      # The cluster's name and everything under it goes to the API's floating
+      # address. homelab-ansible's dns_wildcards has the same entry.
+      address = "/clusterfuck.ra.mad/192.168.1.11";
       local-ttl = 60;
       neg-ttl = 60;
       cache-size = 1000;
