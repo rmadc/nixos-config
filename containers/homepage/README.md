@@ -37,6 +37,6 @@ docker compose up -d
 - **Service cards**: a status dot from a site monitor or ping.
   Prometheus, Loki and Grafana are reached through `host.docker.internal`,
   because they run as other Compose projects on this PC.
-- **Jenkins and Docker cards**: container state from the Docker socket.
+- **Docker card**: container state from the Docker socket.
 
 Homepage only shows status. It cannot start or stop anything.

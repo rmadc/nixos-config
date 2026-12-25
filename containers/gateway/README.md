@@ -9,7 +9,6 @@ Authelia asks for a login first. Open `https://<name>.192-168-1-37.nip.io`:
 | `home` | Homepage, on INTELi7 |
 | `grafana` | Grafana, on INTELi7 |
 | `prometheus` | Prometheus, on INTELi7 |
-| `jenkins` | Jenkins, on INTELi7 |
 | `nexus` | HOME, on octopi (`:32127`) |
 | `portainer` | Portainer, on octopi (`:9443`) |
 | `dockgraph` | Dockgraph, on octopi (`:7800`) |
@@ -65,12 +64,12 @@ New-NetFirewallRule -DisplayName 'Nexus gateway' -Direction Inbound -Action Allo
 ## What it protects, and what it does not
 
 - Grafana (`:3000`) and Homepage (`:3001`) are bound to `127.0.0.1`, so the
-  gateway cannot be bypassed on INTELi7. Prometheus and Jenkins already were.
+  gateway cannot be bypassed on INTELi7. Prometheus already was.
   Loki (`:3100`) stays open, because Alloy on each machine pushes to it.
 - On octopi the original ports stay open, because HOME must be reachable by the
   phone and the speakers. The gateway gives them a login and TLS, but anyone on
   the LAN can still open `http://192.168.1.81:32127` directly. Closing those
   would need a NixOS firewall change on octopi.
 - One factor (a password) only. Authelia also supports TOTP.
-- Grafana, Jenkins, OctoPrint and Portainer keep their own logins behind this
+- Grafana, OctoPrint and Portainer keep their own logins behind this
   one.

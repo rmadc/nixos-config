@@ -33,11 +33,6 @@ prometheus.{$DOMAIN} {
 	reverse_proxy host.docker.internal:9090
 }
 
-jenkins.{$DOMAIN} {
-	import login
-	reverse_proxy host.docker.internal:8080
-}
-
 # On octopi. Their own ports stay open there: HOME must stay reachable by the
 # phone and the speakers.
 nexus.{$DOMAIN} {

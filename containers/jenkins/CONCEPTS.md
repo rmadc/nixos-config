@@ -1,8 +1,8 @@
 # Jenkins concepts
 
-A reminder of what was practised in this lab. The snippets are fragments: the
+A reminder of what was practised in the first Jenkins lab. The snippets are fragments: the
 [`Jenkinsfile`](Jenkinsfile) holds the real checks, and the
-[README](README.md) explains the setup.
+[README](README.md) says where they run.
 
 ## Pipeline
 

@@ -326,11 +326,9 @@
 - Build and tools:
       - Jenkins:
           icon: jenkins
-          href: http://localhost:8080/
-          description: Checks every pull request
-          siteMonitor: http://host.docker.internal:8080/login
-          server: local
-          container: jenkins-lab-jenkins-1
+          href: http://jenkins.clusterfuck.ra.mad/
+          description: Checks every pull request, on the cluster
+          siteMonitor: http://jenkins.clusterfuck.ra.mad/login
       - Portainer:
           icon: portainer
           href: https://192.168.1.81:9443/
